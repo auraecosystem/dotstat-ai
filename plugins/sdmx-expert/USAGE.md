@@ -130,7 +130,7 @@ The value is in the references. To improve the expert, edit Markdown — no code
 
 1. Edit references / persona.
 2. Bump `version` in **both** `plugins/sdmx-expert/.claude-plugin/plugin.json` **and** the `sdmx-expert` entry in `.claude-plugin/marketplace.json`.
-3. Commit + MR per the team workflow (ticket-linked, branch off `origin/main` — this repo has no `develop`). See the root `README.md` and the `create-mr` skill.
+3. Commit + MR per the team workflow (ticket-linked, branch off `origin/develop`; `master` is the release branch). See the root `README.md` and the `create-mr` skill.
 4. Teammates run `/plugin marketplace update dotstat-ai` and upgrade.
 5. If the change is substantive, refresh the claude.ai Project knowledge for the PM channel too (see `PM-CLAUDE-AI-SETUP.md`).
 

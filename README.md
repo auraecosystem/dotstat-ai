@@ -58,8 +58,8 @@ plugins/
 
 ## Contributing
 
-Ticket-linked change per the .Stat Suite workflow: branch off `origin/main`
-(this repo has no `develop`), one commit per concern ending with the ticket URL,
-open an MR into `main`. Bump the relevant plugin `version` (in both its
-`.claude-plugin/plugin.json` and the marketplace entry) on meaningful changes and
-add a `CHANGELOG.md` line.
+Ticket-linked change per the .Stat Suite workflow: branch off `origin/develop`
+(the integration branch; `master` is the release branch), one commit per concern
+ending with the ticket URL, open an MR into `develop`. Bump the relevant plugin
+`version` (in both its `.claude-plugin/plugin.json` and the marketplace entry) on
+meaningful changes and add a `CHANGELOG.md` line.
