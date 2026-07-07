@@ -141,7 +141,7 @@ The value is in the references. To improve the expert, edit Markdown — no code
 For agents to *consult the expert on their own* while working anywhere in the workspace, two things must hold:
 
 1. **The skill is installed** (then it's *available*, and its `description` makes it auto-discoverable).
-2. **A pointer in the shared guidance** makes it *expected*. The repo's shared AI guidance (`dotstatsuite-quality-assurance/ai/stat-suite-common.md`, imported by every repo's `CLAUDE.md`) carries a short note telling agents to consult the `sdmx-expert` skill/agent for any SDMX/.Stat-standard question. Because the import degrades gracefully, repos without the plugin are unaffected.
+2. **A pointer in the shared guidance** makes it *expected*. Add a short note to the suite's shared AI guidance (`dotstatsuite-quality-assurance/ai/stat-suite-common.md`, imported by every repo's `CLAUDE.md`) telling agents to consult the `sdmx-expert` skill/agent for any SDMX/.Stat-standard question — see the suggested one-liner in the [README](README.md) *Use* section. Because the import degrades gracefully, repos without the plugin are unaffected, so it is safe to add suite-wide once the plugin is available.
 
 If you maintain your own personal agents/skills, you can also add the equivalent pointer to your user-level `~/.claude/CLAUDE.md`.
 
