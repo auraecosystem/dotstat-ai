@@ -1,0 +1,9 @@
+{
+  "name": "dotstat-workflow",
+  "version": "0.1.0",
+  "description": "Cross-repo dev/release workflow skills for the .Stat Suite: create-mr (ticket-driven merge requests) and backend-release (full backend release run).",
+  "author": {
+    "name": "Balazs Szilagyi",
+    "email": "szilagyi.balazs82@gmail.com"
+  }
+}
