@@ -56,10 +56,35 @@ plugins/
     skills/backend-release/         #   full backend release run
 ```
 
+## Versioning and updates (read before changing a plugin)
+
+The plugin `version` field is **mechanically load-bearing, not cosmetic**: Claude
+Code copies installed plugins into a local cache
+(`~/.claude/plugins/cache/<marketplace>/<plugin>/<version>/`) and only replaces
+that copy when the version changes. Consequences:
+
+- **Any merged change under `plugins/<name>/` (skills, agents, commands, docs
+  the skill reads) MUST bump that plugin's version in the same MR** — in both
+  its `.claude-plugin/plugin.json` and the marketplace entry in
+  `.claude-plugin/marketplace.json` — plus a `CHANGELOG.md` line. A content
+  change **without** a bump is a silent no-op for everyone already installed:
+  they keep the cached old copy forever, even after running a marketplace
+  update. Patch for fixes/wording, minor for new skills/behavior.
+- **Updates are not automatic by default.** The `autoUpdate` flag defaults to
+  `false` for third-party marketplaces like `dotstat-ai`, so consumers either
+  run `/plugin marketplace update dotstat-ai` manually or set
+  `"autoUpdate": true` on their `dotstat-ai` registration to refresh at session
+  start. There is no mid-session update either way.
+- This applies to **`directory`-source registrations too**: plugins are cached
+  at install even from a local clone — editing a skill in the clone changes
+  nothing for the installed copy. For live iteration, develop the skill in a
+  repo's `.claude/skills/` (loaded live, no cache) and move it into the plugin
+  + bump the version when it ships.
+
 ## Contributing
 
 Ticket-linked change per the .Stat Suite workflow: branch off `origin/develop`
 (the integration branch; `master` is the release branch), one commit per concern
-ending with the ticket URL, open an MR into `develop`. Bump the relevant plugin
-`version` (in both its `.claude-plugin/plugin.json` and the marketplace entry) on
-meaningful changes and add a `CHANGELOG.md` line.
+ending with the ticket URL, open an MR into `develop`. **Every MR that touches
+`plugins/<name>/` bumps that plugin's version** (see *Versioning and updates*
+above) and adds a `CHANGELOG.md` line.

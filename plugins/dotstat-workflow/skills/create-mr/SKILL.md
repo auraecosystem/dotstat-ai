@@ -73,6 +73,12 @@ git switch -c {ticketID}_{short_description_with_underscores} origin/<target>
 - If build configuration or code changed, **build (and test)** the repo before
   pushing — never push a red branch. Pure docs/config (`.md`, `.vscode`, runtime
   config) need no build.
+- **`dotstatsuite-ai-toolkit` special rule:** any change under `plugins/<name>/`
+  (skills, agents, commands) MUST bump that plugin's `version` in the same MR —
+  in both `plugins/<name>/.claude-plugin/plugin.json` and the matching entry in
+  `.claude-plugin/marketplace.json` — plus a `CHANGELOG.md` line. Installed
+  plugins are cached by version; a content change without a bump never reaches
+  users (silent no-op, even after a marketplace update).
 
 ## 6. Push + open the MR
 
