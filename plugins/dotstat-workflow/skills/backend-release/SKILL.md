@@ -43,11 +43,22 @@ Front-end and Excel add-in have their own release cycles — out of scope here.
   including tags that live only on **side branches** (hotfixes are cut there;
   e.g. a `v32.0.0` tag on branch `32.0.0` while master says 31.1). Also check the
   package feeds.
-- **Only release repos whose shipped content changed.** Build-infra/docs-only
-  deltas (central package management, VS Code tasks, CLAUDE.md…) do not justify a
-  release: skip the repo and re-pin consumers to the existing stable version
-  (verify pin-equivalence: the prerelease pin's commit must not contain payload
-  changes beyond that stable version).
+- **Default scope rule: a repo with merged MRs belonging to a release-column
+  ticket is IN the release** — including repos touched by *cross-repo* tickets
+  homed elsewhere (e.g. a getdata-homed tooling ticket with MRs merged into
+  common/config). That is the team's ticket-driven expectation.
+- **Skipping such a repo is a deviation that needs an explicit team decision.**
+  When the delta is build-infra/docs only (central package management, VS Code
+  tasks, CLAUDE.md…) and the shipped payload is byte-equivalent, skipping and
+  re-pinning consumers to the existing stable version is usually the better
+  call (verify pin-equivalence: the prerelease pin's commit must not contain
+  payload changes beyond that stable version) — but present it explicitly as
+  "repo X has release-ticket MRs yet no payload change; convention says release,
+  I recommend skipping", get approval, and **record the decision and rationale
+  in the release summary comment** so the team can veto it asynchronously.
+  (Kiwi precedent: common/config were skipped this way and the team retro-
+  approved, deferring them to the next release — re-raise the policy question
+  if it recurs.)
 - **Skipped repos still get release housekeeping** (source builders check out the
   release-name tag in *every* repo):
   - tag the repo with the release name at the **consumed release commit** (the
