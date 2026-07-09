@@ -14,7 +14,7 @@ marketplace, `dotstat-ai` (`.claude-plugin/marketplace.json`), with two plugins:
 | Plugin | What it gives you | Docs |
 |---|---|---|
 | **`sdmx-expert`** | An SDMX / .Stat domain expert: an agent, a skill, and the `/sdmx-expert:ask-sdmx` command, grounded in the SDMX standard and the .Stat (DotStat) implementation. | [`plugins/sdmx-expert/README.md`](plugins/sdmx-expert/README.md) · [USAGE](plugins/sdmx-expert/USAGE.md) |
-| **`dotstat-workflow`** | Cross-repo dev/release workflow skills: **`create-mr`** (ticket-driven merge requests) and **`backend-release`** (a full backend release run). | skill files under [`plugins/dotstat-workflow/`](plugins/dotstat-workflow/) |
+| **`dotstat-workflow`** | Cross-repo dev/release workflow skills: **`create-mr`** (ticket-driven merge requests), **`backend-release`** (a full backend release run), **`k6-performance-tests`** (local k6 performance runs against a demo stack), and **`benchmark-writers`** (BenchmarkDotNet before/after comparisons for `dotstatsuite-core-getdata`'s CSV/JSON writers). | skill files under [`plugins/dotstat-workflow/`](plugins/dotstat-workflow/) |
 
 ## Why a dedicated repo
 
@@ -54,6 +54,8 @@ plugins/
   dotstat-workflow/                 # workflow plugin
     skills/create-mr/               #   ticket-driven merge requests
     skills/backend-release/         #   full backend release run
+    skills/k6-performance-tests/    #   local k6 performance runs against a demo stack
+    skills/benchmark-writers/       #   BenchmarkDotNet before/after writer comparisons
 ```
 
 ## Versioning and updates (read before changing a plugin)
