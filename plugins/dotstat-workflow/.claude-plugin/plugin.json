@@ -1,6 +1,6 @@
 {
   "name": "dotstat-workflow",
-  "version": "0.3.0",
+  "version": "0.3.2",
   "description": "Cross-repo dev/release workflow skills for the .Stat Suite: create-mr (ticket-driven merge requests), backend-release (full backend release run), k6-performance-tests (local k6 performance runs against a demo stack), and benchmark-writers (BenchmarkDotNet before/after comparisons for dotstatsuite-core-getdata's CSV/JSON writers).",
   "author": {
     "name": "Balazs Szilagyi",

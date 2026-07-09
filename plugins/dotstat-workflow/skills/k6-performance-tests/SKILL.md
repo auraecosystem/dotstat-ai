@@ -1,6 +1,6 @@
 ---
 name: k6-performance-tests
-description: Run the .Stat Suite k6 performance tests (PerformanceTests/ in dotstatsuite-quality-assurance) locally, against a dotstatsuite-docker-compose demo stack, using k6 in Docker. Covers only the generic (nsi-ws/transfer-service/get-data) suite and the Data Explorer suite — never the OECD 1h traffic-replay suite (crs-test-*.js, oecd/). Always targets the demo's HPR dataspace (dataspace ID `demo-hpr`) through the Kong API gateway (never nsi-ws's own port directly) so requests route to nsi-ws or get-data exactly like real traffic. Structure imports and the initial data load always run as smoke-only (the data load uses a minimal, deduplicated seed file, not the full format-benchmark list) and the data load always follows structure import; data export lets the user choose smoke/load/stress/spike/soak. Use when asked to run k6 perf tests locally, smoke/load/stress/spike/soak-test data export, or performance-test a local demo stack.
+description: Run the .Stat Suite k6 performance tests (PerformanceTests/ in dotstatsuite-quality-assurance) locally, against a dotstatsuite-docker-compose demo stack, using k6 in Docker. Covers only the generic (nsi-ws/transfer-service/get-data) suite and the Data Explorer suite — never the OECD 1h traffic-replay suite (crs-test-*.js, oecd/). Always targets the demo's HPR dataspace (dataspace ID `demo-hpr`) through the Kong API gateway (never nsi-ws's own port directly) so requests route to nsi-ws or get-data exactly like real traffic. Structure imports and the initial data load always run as smoke-only (the data load uses a minimal, deduplicated seed file, not the full format-benchmark list) and the data load always follows structure import; data export lets the user choose smoke/load/stress/spike/soak. While the (backgrounded, multi-minute) initial data load is in flight, periodically polls transfer-service's `status/requests` API and reports per-file progress rather than waiting silently. Data-export runs always report three tables — non-paginated and paginated data queries (format × size, with avg/median/p95) and structures (per structure type, avg/median/p95) — instead of a bare pass/fail. Use when asked to run k6 perf tests locally, smoke/load/stress/spike/soak-test data export, or performance-test a local demo stack.
 ---
 
 # Run k6 performance tests locally (Generic + Data Explorer)
@@ -175,6 +175,45 @@ Only add this for the `smoke-test-data-imports.js` run. Every other script (stru
 import, all data-export variants) uses its own script-level default test-cases file —
 don't set `TEST_CASES_FILE` for those.
 
+### Progress reporting during the initial data load
+
+The initial data load runs as a single VU working through 17 seed files sequentially
+(some — `EO_LIVE`, `ABS_REGIONAL_ASGS2016` — take several minutes each), so it's always
+launched with `run_in_background: true` (see Timeouts below) and k6's own stdout gives no
+interim per-file feedback until the whole run ends. While it's in flight, report progress
+periodically from **transfer-service's own status API** instead of waiting silently for
+the background-task notification:
+
+1. **Before launching** the run, note the current UTC time (or call the endpoint below
+   once) as a baseline — later polls need it to tell this run's transactions apart from
+   anything already submitted in the last 24h.
+2. **Poll** every few minutes (e.g. every time you'd otherwise just check whether the
+   background task finished — don't busy-loop tighter than that):
+   ```bash
+   curl -s -X POST "http://127.0.0.1:93/1.2/status/requests" \
+     -H "Accept: application/json" \
+     --data-urlencode "dataspace=demo-hpr" \
+     --data-urlencode "withLogs=false"
+   ```
+   This is `POST {TRANSFER_SERVICE_HOSTNAME}/1.2/status/requests` — the list endpoint,
+   distinct from the single-ID `status/request` the k6 script itself polls internally.
+   Add `Authorization: Bearer <token>` only if the stack has auth enabled (see
+   Prerequisites). It returns a JSON array of transactions: `requestId`, `sourceData`
+   (the imported file name), `executionStatus`
+   (`Queued`/`InProgress`/`Completed`/`TimedOut`/`Canceled`), `outcome`
+   (`Success`/`Warning`/`Error`/`None`), `submissionTime`/`executionStart`/`executionEnd`.
+   It defaults to the last 24h if no `submissionStart`/`submissionEnd` is given — filter
+   to rows at/after your baseline and sort by `requestId` to isolate this run's rows from
+   older activity.
+3. **Report a short table, not the raw JSON** — file, status, duration
+   (`executionEnd - executionStart` when both are set) — plus a one-line summary, e.g.
+   "9 of 17 completed, 0 failed, currently importing
+   `PT-EO_LIVE-1.0-1_million_4.csv.zip`".
+4. Keep polling until either the backgrounded k6 run's own completion notification fires,
+   or every one of this run's 17 transactions has reached a terminal `executionStatus`.
+   Then move on to Step 4 for the actual pass/fail verdict — that still comes from k6's
+   own output (`checks`, `data_import_completed`, thresholds), not from this status feed.
+
 ### Script matrix
 
 | Test case                          | Generic script                     | Data Explorer script                          |
@@ -203,11 +242,37 @@ each script's `stages`):
 
 ## Step 4 — Report results
 
-Don't dump the full raw k6 log back to the user. Pull out and summarize:
+Don't dump the full raw k6 log back to the user.
 
-- The `checks` line (pass rate) and any `thresholds ... have been crossed` error lines.
-- Which named groups/metrics failed (e.g. `✗ { group:::Query type data::Format json::Size extraLarge }`).
+**For data-export runs (smoke/load/stress/spike/soak, either suite), always report three
+tables**, not just pass/fail. Source them from the run's `TOTAL RESULTS` section — not
+`THRESHOLDS`, which only ever prints `avg`. `TOTAL RESULTS` prints the full five-number
+summary per tag, shaped like:
+
+```
+{ group:::Query type data::Format csv::Size extraLarge_paginated }....: avg=24.54s min=1.67s med=19.04s max=59.99s p(90)=44.99s p(95)=59.99s
+{ group:::Query type structure::Struc type dataflow }.................: avg=1.36s  min=...   med=...    max=...   p(90)=...    p(95)=...
+```
+
+1. **Non-paginated data queries** — columns `Format | Size | avg | median | p95`, one row
+   per `Format × Size` combination present (csv/json/xml × extraSmall/small/medium/
+   large/extraLarge) whose group name does **not** end in `_paginated`.
+2. **Paginated data queries** — same columns, for the group names that **do** end in
+   `_paginated` (strip the suffix for the `Size` column).
+3. **Structures** — columns `Structure type | avg | median | p95`, one row per structure
+   type present (`dataflow`, `datastructure`, `codelist`, etc.). Omit types with
+   `avg=0s` (no test case in this run exercised them).
+
+Alongside the three tables, still report:
+- The `checks` line (pass rate) and `http_req_failed` rate/counts.
+- Any `thresholds ... have been crossed` error lines, and which specific groups they
+  named.
 - One line per script run: pass/fail + duration.
+
+Structure import and the initial data load don't have a format/size/structure
+dimension — for those, keep reporting per "Progress reporting during the initial data
+load" above (per-file table) plus the plain checks/thresholds pass-fail, not these three
+tables.
 
 If a run fails only because expected datasets aren't loaded yet (typical on a
 freshly-started, unseeded stack), say so and suggest running the import steps first.
