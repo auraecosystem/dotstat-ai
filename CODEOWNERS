@@ -1,0 +1,8 @@
+# Code owners for the .Stat Suite AI toolkit.
+# Changes to the marketplace and plugins are reviewed by the AI-tooling maintainers.
+
+*                       @balazs82
+
+/.claude-plugin/         @balazs82
+/plugins/sdmx-expert/    @balazs82
+/plugins/dotstat-workflow/ @balazs82
