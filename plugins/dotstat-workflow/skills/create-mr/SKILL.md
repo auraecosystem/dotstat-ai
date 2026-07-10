@@ -123,7 +123,7 @@ marketplace (`dotstatsuite-ai-toolkit`). Install it once and it is available in
 **any** repo — no symlink, no per-repo setup:
 
 ```
-/plugin marketplace add https://gitlab.com/sis-cc/dotstatsuite-ai-toolkit
+/plugin marketplace add https://gitlab.com/sis-cc/dotstatsuite-ai-toolkit.git
 /plugin install dotstat-workflow@dotstat-ai
 ```
 

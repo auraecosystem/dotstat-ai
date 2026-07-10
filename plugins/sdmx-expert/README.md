@@ -27,7 +27,7 @@ From Claude Code:
 /plugin marketplace add /absolute/path/to/dotstatsuite-ai-toolkit
 
 # …or from GitLab once committed/pushed:
-/plugin marketplace add https://gitlab.com/sis-cc/dotstatsuite-ai-toolkit
+/plugin marketplace add https://gitlab.com/sis-cc/dotstatsuite-ai-toolkit.git
 
 # Then install:
 /plugin install sdmx-expert@dotstat-ai

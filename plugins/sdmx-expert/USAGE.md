@@ -40,7 +40,7 @@ The plugin ships from a marketplace named **`dotstat-ai`**, defined at the root 
 ### From the GitLab repo (recommended for the team)
 
 ```
-/plugin marketplace add https://gitlab.com/sis-cc/dotstatsuite-ai-toolkit
+/plugin marketplace add https://gitlab.com/sis-cc/dotstatsuite-ai-toolkit.git
 /plugin install sdmx-expert@dotstat-ai
 ```
 
