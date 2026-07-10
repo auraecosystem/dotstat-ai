@@ -42,8 +42,27 @@ From Claude Code:
 /plugin install dotstat-workflow@dotstat-ai
 ```
 
-Update later with `/plugin marketplace update dotstat-ai`. Per-plugin usage,
-verification, and troubleshooting are in each plugin's own README/USAGE.
+Update later with `/plugin marketplace update dotstat-ai` — see
+[Staying up to date](#staying-up-to-date) to make that automatic. Per-plugin
+usage, verification, and troubleshooting are in each plugin's own README/USAGE.
+
+## Staying up to date
+
+`dotstat-ai` is a third-party marketplace, so Claude Code does **not** update it
+automatically by default (only Anthropic's own marketplace does). Two options:
+
+- **Update manually** — run `/plugin marketplace update dotstat-ai`, then
+  `/reload-plugins` if it reports new plugin versions (otherwise they apply at
+  next startup).
+- **Turn on auto-update** — run `/plugin`, open the **Marketplaces** tab, select
+  **`dotstat-ai`**, and choose **Enable auto-update**. Claude Code then refreshes
+  the marketplace and updates installed plugins at every startup, prompting you
+  to run `/reload-plugins` when anything changed.
+
+Either way, updates apply at **startup only** — there is no mid-session
+auto-update, and the public repo needs no access token. (Org admins can enable
+auto-update for everyone by setting `"autoUpdate": true` on the `dotstat-ai`
+entry under `extraKnownMarketplaces` in managed settings.)
 
 ## Layout
 
@@ -72,11 +91,12 @@ that copy when the version changes. Consequences:
   change **without** a bump is a silent no-op for everyone already installed:
   they keep the cached old copy forever, even after running a marketplace
   update. Patch for fixes/wording, minor for new skills/behavior.
-- **Updates are not automatic by default.** The `autoUpdate` flag defaults to
-  `false` for third-party marketplaces like `dotstat-ai`, so consumers either
-  run `/plugin marketplace update dotstat-ai` manually or set
-  `"autoUpdate": true` on their `dotstat-ai` registration to refresh at session
-  start. There is no mid-session update either way.
+- **Updates are not automatic by default.** `dotstat-ai` is a third-party
+  marketplace, so its auto-update defaults to **off** — a merged content change
+  does not reach already-installed users until they refresh the marketplace
+  (see [Staying up to date](#staying-up-to-date)). Combined with the version-bump
+  rule above, that is why an un-bumped change stays invisible even after an
+  update. There is no mid-session update either way.
 - This applies to **`directory`-source registrations too**: plugins are cached
   at install even from a local clone — editing a skill in the clone changes
   nothing for the installed copy. For live iteration, develop the skill in a
