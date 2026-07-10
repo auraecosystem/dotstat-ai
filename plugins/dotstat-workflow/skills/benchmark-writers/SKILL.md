@@ -229,7 +229,7 @@ This skill ships in the **`dotstat-workflow`** plugin from the **`dotstat-ai`** 
 per-repo setup:
 
 ```
-/plugin marketplace add https://gitlab.com/sis-cc/dotstatsuite-ai-toolkit
+/plugin marketplace add https://gitlab.com/sis-cc/dotstatsuite-ai-toolkit.git
 /plugin install dotstat-workflow@dotstat-ai
 ```
 

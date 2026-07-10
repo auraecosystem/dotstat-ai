@@ -20,7 +20,7 @@ marketplace, `dotstat-ai` (`.claude-plugin/marketplace.json`), with two plugins:
 
 These are **capabilities** — self-contained, versioned, and *installed* from a
 marketplace, not imported. A dedicated repo gives them their own release cadence,
-a clean install path (`/plugin marketplace add …/dotstatsuite-ai-toolkit`), and a
+a clean install path (`/plugin marketplace add …/dotstatsuite-ai-toolkit.git`), and a
 single home for change-control (`CODEOWNERS`, `CHANGELOG.md`).
 
 It lives under the `sis-cc` group (not the `.stat-suite` subgroup) so it can grow
@@ -37,7 +37,7 @@ to serve more than the DotStat components over time.
 From Claude Code:
 
 ```
-/plugin marketplace add https://gitlab.com/sis-cc/dotstatsuite-ai-toolkit
+/plugin marketplace add https://gitlab.com/sis-cc/dotstatsuite-ai-toolkit.git
 /plugin install sdmx-expert@dotstat-ai
 /plugin install dotstat-workflow@dotstat-ai
 ```
