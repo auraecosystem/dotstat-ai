@@ -42,6 +42,11 @@ From Claude Code:
 /plugin install dotstat-workflow@dotstat-ai
 ```
 
+Installs come from the repo's **default branch, `develop`** — the toolkit's
+distribution channel, where every shipped change lands with a version bump. To
+pin a specific branch or tag instead, append it to the URL, e.g.
+`…/dotstatsuite-ai-toolkit.git#<branch-or-tag>`.
+
 Update later with `/plugin marketplace update dotstat-ai` — see
 [Staying up to date](#staying-up-to-date) to make that automatic. Per-plugin
 usage, verification, and troubleshooting are in each plugin's own README/USAGE.
