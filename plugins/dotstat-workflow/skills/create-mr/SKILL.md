@@ -75,10 +75,12 @@ git switch -c {ticketID}_{short_description_with_underscores} origin/<target>
   config) need no build.
 - **`dotstatsuite-ai-toolkit` special rule:** any change under `plugins/<name>/`
   (skills, agents, commands) MUST bump that plugin's `version` in the same MR —
-  in both `plugins/<name>/.claude-plugin/plugin.json` and the matching entry in
-  `.claude-plugin/marketplace.json` — plus a `CHANGELOG.md` line. Installed
-  plugins are cached by version; a content change without a bump never reaches
-  users (silent no-op, even after a marketplace update).
+  in `plugins/<name>/.claude-plugin/plugin.json`, the single source of truth for
+  a plugin's version — plus a `CHANGELOG.md` line. Installed plugins are cached
+  by version; a content change without a bump never reaches users (silent no-op,
+  even after a marketplace update). Do not add `version` to the plugin's entry in
+  `.claude-plugin/marketplace.json`: `plugin.json` always wins, so a version set
+  there is dead weight that can silently mask the real one.
 
 ## 6. Push + open the MR
 
