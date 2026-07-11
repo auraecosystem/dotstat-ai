@@ -1,6 +1,6 @@
 ---
 name: backend-local-test
-description: Spin up the .Stat Suite backend locally (dotstatsuite-docker-compose demo) and verify a specific getData / transfer / auth-management behaviour end-to-end against a real stack, using one small structure+data fixture from the QA repo — not the full test suite. Brings the stack up on fresh develop images, gets a test-admin token from keycloak, imports a chosen structure (NSI /rest/structure) + data (transfer /1.2/import/sdmxFile), flips authorization rules (add/remove the anonymous `*` read rule and bust the auth caches), and issues getData data/availableconstraint queries with the correct Accept + X-DataSpace headers. Can swap the get-data (or transfer/auth) image tag to a pre-change commit to demonstrate a fix or regression as a true before/after on the identical stack/data/auth state. Use when asked to reproduce a backend bug locally, verify a backend fix/feature against a running stack, or produce a before/after for a change to getData/transfer/auth. NOT for running the full Postman regression suite via the Postman CLI (that is a separate, heavier tool) and NOT for k6 performance runs (use k6-performance-tests).
+description: Spin up the .Stat Suite backend locally (dotstatsuite-docker-compose demo) and verify a specific getData / transfer / auth-management behaviour end-to-end against a real stack, using one small structure+data fixture from the QA repo — not the full test suite. A generic harness of reusable building blocks — bring the stack up on fresh develop images, get a test-admin token from keycloak, import a chosen structure (NSI /rest/structure) + data (transfer /1.2/import/sdmxFile), drive getData/transfer/auth requests, and swap a service image tag to a pre-change commit for a true before/after — that you compose per feature. It does NOT prescribe a fixed setup: you set up whatever state the feature under test needs (authorization rules, released/embargoed/PIT data, availability or content constraints, config toggles, multiple versions, …) and restore it after; auth-rule flipping is documented only as one example (what getData #105 happened to need). Use when asked to reproduce a backend bug locally, verify a backend fix/feature against a running stack, or produce a before/after for a change to getData/transfer/auth. NOT for running the full Postman regression suite via the Postman CLI (that is a separate, heavier tool) and NOT for k6 performance runs (use k6-performance-tests).
 ---
 
 # Backend local test harness (targeted, single-fixture)
@@ -24,12 +24,21 @@ single backend change. It loads **one small fixture**, not a whole suite.
 - If the user only wants a quick check and already has a stack running, skip the bring-up
   and jump to the token + query steps.
 
+This skill is deliberately **generic**. It gives you a small set of reusable building
+blocks — bring the stack up, get a token, load a fixture, drive a request, swap an image
+for before/after, restore. **The setup a specific feature needs is not baked in** — you
+compose whatever that feature requires from the building blocks and the demo's own
+mechanisms. Auth-rule flipping (below) is just *one* example, because that is what the
+getData #105 test happened to need; another feature will need something else entirely.
+
 Ask the user (or infer from their request) up front:
 1. **Which behaviour / service** (getData data, getData availableconstraint, a transfer
-   import outcome, an auth rule effect).
+   import outcome, an auth rule effect, …).
 2. **Which fixture** — default to a small one from
    `dotstatsuite-quality-assurance/FunctionalTests/Resources/` (see "Pick a fixture").
-3. **Before/after?** If verifying a fix or reproducing a regression, plan the image swap
+3. **What state must exist** for the feature to be exercised — and set exactly that up (see
+   "Set up whatever state the feature needs"). Do not assume it is auth rules.
+4. **Before/after?** If verifying a fix or reproducing a regression, plan the image swap
    (see "Before/after image swap"). If just checking current behaviour, one image is fine.
 
 ## The stack (shared lifecycle core)
@@ -136,19 +145,42 @@ curl -s -X POST "http://localhost:93/1.2/status/request" \
 Notes: `sendEmail=0` because the demo has no SMTP. XML data files import the same way
 (`type=text/xml`). Excel uses `/1.2/import/excel` with `eddFile` + `excelFile`.
 
-## Flip authorization rules
+## Set up whatever state the feature needs
 
-get-data enforces the caller's permissions (auth `AUTH_ENABLED=true` in the demo). The
+**There is no fixed step here.** Different features need different preconditions — set up
+exactly what the feature under test requires, using the demo's own mechanisms, and
+**restore it afterwards** so the environment is left as found. Examples of what "state"
+might mean (non-exhaustive):
+
+- **Authorization rules** (e.g. getData #105) — add/remove rules in
+  `CommonDb.dbo.AUTHORIZATIONRULES`; see the recipe below.
+- **Release management / PIT / embargo** — import with a release date or mark a version
+  point-in-time, then query with `X-Release: PIT`.
+- **Availability / content constraints** — import a constraint so availableconstraint or a
+  filtered data query has something to reflect.
+- **Config toggles** — set the relevant `DataSpaces__…` / feature env var on the service in
+  the compose file (or `docker compose … up -d --no-deps <svc>` after editing) and restart
+  it.
+- **Multiple versions / referential metadata / `updatedAfter` timing / specific data
+  shapes** — load the fixtures and sequence the imports the feature depends on.
+
+Whatever you change, know **which caches must be busted**: get-data caches SDMX structures
+and (separately) authorization rules; auth-management caches rules; transfer/NSI have their
+own. A `docker restart <service>` is the blunt, reliable reset.
+
+### Example building block — flip authorization rules (what #105 needed)
+
+get-data enforces the caller's permissions when `AUTH_ENABLED=true` (the demo default). The
 anonymous/all read rule is `USERMASK='*', ISGROUP=0, DATASPACE='*', ARTEFACT*='*',
-PERMISSION=3` (CanReadData | CanReadStructuralMetadata). `start.sh` seeds it; it persists in
-the DB volume.
+PERMISSION=3` (CanReadData | CanReadStructuralMetadata); `start.sh` seeds it and it persists
+in the DB volume.
 
 - **Authorized caller:** send the `test-admin` `Bearer $TOK` (rule `admin` = 4095), or keep
   the `*` rule and go anonymous.
 - **Unauthorized caller:** remove the `*` rule **and** query anonymously (no token).
 
-Change rules directly in `CommonDb` (matches how `start.sh` seeds), then **bust the auth
-caches** — auth-management and get-data both cache rules — by restarting both:
+Change rules in `CommonDb` (matches how `start.sh` seeds), then **bust the rule caches** —
+auth-management and get-data both cache rules — by restarting both:
 
 ```sh
 SQL() { docker exec -i mssql /opt/mssql-tools18/bin/sqlcmd -C -S localhost -U sa -P 'My-Mssql-Pwd-123' -Q "$1"; }
@@ -166,9 +198,14 @@ docker restart auth-service get-data >/dev/null
 ```
 
 The running auth-management API (`:94`, API `1.1`) can also manage rules if you prefer not
-to touch SQL; direct SQL + restart is deterministic and is what this skill defaults to.
+to touch SQL; direct SQL + restart is deterministic.
 
-## Query get-data
+## Exercise and assert
+
+Drive the request(s) the feature is about and check the response. The examples below are for
+**getData**; for a **transfer** feature the "exercise" is the import itself (assert on the
+`status/request` outcome/logs, then optionally read the data back through getData), and for
+an **auth** feature it is a rule change reflected in a subsequent getData/transfer call.
 
 Hit get-data **directly** on `:2025` (bypasses Kong — guarantees you're testing get-data,
 not NSI). get-data only serves the SDMX data media types, so **always send the SDMX
