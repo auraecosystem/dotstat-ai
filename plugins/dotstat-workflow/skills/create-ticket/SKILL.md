@@ -52,19 +52,23 @@ Why / Acceptance criteria) in the same spirit.
 
 ## 2. Labels — the scoped taxonomy
 
-Apply, at minimum, a **type**, a **status**, and a **domain/component** label. These are
-group-wide scoped labels (an issue may hold only one label per `::` scope):
+Apply, at minimum, a **type**, a **status**, and a **team-board** label:
 
+- **Team-board label (required — this routes the ticket):** every ticket must carry
+  **`.NET/SQL`** or **`JavaScript`**. The team kanban boards are filtered on these; a
+  ticket without one **does not appear on any team's board** and will be missed. Pick by
+  the code that will change (backend services → `.NET/SQL`; Data Explorer / DLM front-end
+  → `JavaScript`; genuinely cross-stack → both). Context labels like `AI` or
+  `Kubernetes/Config` are additive — they never replace the board label.
 - **`t::` (type):** `t::bug`, `t::QA bug`, `t::enhancement`, `t::feature`,
   `t::documentation`, `t::refactoring`, `t::techn. design`, `t::DevSecOps`, `t::support`,
-  `t::Innovation Lab`.
+  `t::Innovation Lab`. Scoped: one per `::` family.
 - **`s::` (workflow status):** `s:: scheduled backlog`, `s::implement`, `s::peer-review`,
-  `s::qa`, `s::review`, `s::release`. New tickets usually start at the PO-review end
+  `s::qa`, `s::review`, `s::release`. New tickets usually start at the PM-review end
   (`s::review`) or, when the work is already scoped and ready to code, `s::implement` — pick
   per the *Issue process* stage the ticket is actually at.
-- **Domain / component:** e.g. `.NET/SQL`, `JavaScript`, `Kubernetes/Config`, `AI`.
-- **Optional:** requester label (`OECD request`, `Eurostat`, `ABS request`, …),
-  `Sec. severity:: critical|high` for security, milestone.
+- **Optional context:** `AI`, `Kubernetes/Config`, requester label (`OECD request`,
+  `Eurostat`, `ABS request`, …), `Sec. severity:: critical|high` for security, milestone.
 
 Verify the exact labels exist on the target project before applying (label sets vary
 slightly per project):
