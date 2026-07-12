@@ -56,9 +56,14 @@ Verify behaviour against a real stack, not just unit tests. Offer, and let the u
 - **Both** — for risky changes: targeted proof + suite regression.
 - **`benchmark-writers`** — additionally, for performance-sensitive getData CSV/JSON writer
   changes (before/after Mean/Allocated).
+- **`k6-performance-tests`** — additionally, for changes that could affect throughput or
+  latency beyond a single writer (query paths, caching, DB access): broad performance
+  regression against the demo stack — the perf sibling of the Postman functional suite.
 
-Scale to the change; a trivial fix may only need `backend-local-test`, a broad refactor
-wants the suite.
+The four options form a matrix — functional vs performance, targeted vs broad:
+`backend-local-test` / Postman suite (functional), `benchmark-writers` /
+`k6-performance-tests` (performance). Scale to the change; a trivial fix may only need
+`backend-local-test`, a broad refactor wants a suite.
 
 ### 5. Merge request
 Use **`create-mr`**: branch off the remote default, one commit per concern ending with the
@@ -82,7 +87,7 @@ checks ran and their result), and anything skipped.
 ## Related skills
 
 `create-ticket` (open the ticket) · `backend-local-test` (targeted local verification) ·
-`benchmark-writers` (writer perf before/after) · `create-mr` (land the change) ·
+`benchmark-writers` + `k6-performance-tests` (perf, targeted/broad) · `create-mr` (land the change) ·
 `backend-release` (ship it, later) · future Postman-CLI suite runner (broad regression).
 
 ## Availability
