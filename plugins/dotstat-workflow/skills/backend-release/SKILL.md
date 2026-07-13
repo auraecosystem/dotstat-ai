@@ -25,6 +25,17 @@ Front-end and Excel add-in have their own release cycles — out of scope here.
   query (`glab api graphql` on group `sis-cc`, `milestoneTitle` + `labelName` +
   `state: opened`, `includeSubgroups: true`). The orchestration ticket's linked
   items are NOT necessarily complete.
+  - **Paginate — do NOT trust the first page.** GraphQL `workItems` returns ~100
+    nodes; a big group truncates silently and you miss tickets (missed
+    get-data #107 on the kiwi v2.0.1 run). Page through `pageInfo.hasNextPage` /
+    `endCursor`, or cross-check by querying each candidate repo's issues for the
+    milestone directly.
+- **Resolve moved tickets (`moved_to_id`).** A ticket moved between repos is
+  *closed* on the source with a `moved_to_id` and re-created on the target with a
+  new number; commit messages keep linking the **old** number. Follow
+  `moved_to_id` to the live ticket and reference the **moved-to** ticket in the
+  changelog and wrap-up (kiwi v2.0.1: core-common#134 → get-data#107 — the fix
+  shipped in get-data, so the changelog links get-data#107).
 - For every ticket, verify its changes are merged using the
   **`related_merge_requests` API** — grepping commit messages misses squash
   merges, and a ticket may have shipped in an *earlier* release already (then it
@@ -267,6 +278,14 @@ branch with tracked modifications.
    versions, notes (tickets closed without code, release-time findings, pending
    DevOps items). **Write it to a file for the user to review — post only after
    explicit approval.**
+   - **Use full cross-project URLs for every ticket reference**, never bare `#N`.
+     The comment lives on the orchestration (QA) repo, so `#105` autolinks to a
+     QA-repo issue — the wrong project. Link the actual repo's work item, e.g.
+     `[get-data#105](https://gitlab.com/sis-cc/.stat-suite/dotstatsuite-core-getdata/-/work_items/105)`
+     (kiwi v2.0.1 feedback).
+   - **Always link the group milestone page**
+     (`https://gitlab.com/groups/sis-cc/-/milestones/<iid>`) near the top, plus
+     the GitLab release / version-branch / NuGet / Docker / staging-health URLs.
 
 ## 8. Pitfalls learned the hard way
 

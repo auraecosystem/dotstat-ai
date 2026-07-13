@@ -73,14 +73,21 @@ git switch -c {ticketID}_{short_description_with_underscores} origin/<target>
 - If build configuration or code changed, **build (and test)** the repo before
   pushing — never push a red branch. Pure docs/config (`.md`, `.vscode`, runtime
   config) need no build.
-- **`dotstatsuite-ai-toolkit` special rule:** any change under `plugins/<name>/`
-  (skills, agents, commands) MUST bump that plugin's `version` in the same MR —
-  in `plugins/<name>/.claude-plugin/plugin.json`, the single source of truth for
-  a plugin's version — plus a `CHANGELOG.md` line. Installed plugins are cached
-  by version; a content change without a bump never reaches users (silent no-op,
-  even after a marketplace update). Do not add `version` to the plugin's entry in
-  `.claude-plugin/marketplace.json`: `plugin.json` always wins, so a version set
-  there is dead weight that can silently mask the real one.
+- **`dotstatsuite-ai-toolkit` special rules:**
+  - **Direct commits to the default branch are allowed — no MR required.** It is
+    a fast-moving, internal, not-yet-released repo used only by the team, so the
+    full branch + MR ceremony is optional: commit straight to the default branch
+    and `git push origin <default>`. Still **end every commit with a related
+    ticket link** (single-line message, as in §4) and apply the version-bump rule
+    below. Open an MR only when a larger or riskier change genuinely wants review.
+  - **Version bump:** any change under `plugins/<name>/` (skills, agents,
+    commands) MUST bump that plugin's `version` in the same commit/MR — in
+    `plugins/<name>/.claude-plugin/plugin.json`, the single source of truth for a
+    plugin's version — plus a `CHANGELOG.md` line. Installed plugins are cached
+    by version; a content change without a bump never reaches users (silent no-op,
+    even after a marketplace update). Do not add `version` to the plugin's entry
+    in `.claude-plugin/marketplace.json`: `plugin.json` always wins, so a version
+    set there is dead weight that can silently mask the real one.
 
 ## 6. Push + open the MR
 
