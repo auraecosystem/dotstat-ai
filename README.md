@@ -14,7 +14,7 @@ marketplace, `dotstat-ai` (`.claude-plugin/marketplace.json`), with two plugins:
 | Plugin | What it gives you | Docs |
 |---|---|---|
 | **`sdmx-expert`** | An SDMX / .Stat domain expert: an agent, a skill, and the `/sdmx-expert:ask-sdmx` command, grounded in the SDMX standard and the .Stat (DotStat) implementation. | [`plugins/sdmx-expert/README.md`](plugins/sdmx-expert/README.md) · [USAGE](plugins/sdmx-expert/USAGE.md) |
-| **`dotstat-workflow`** | Cross-repo dev/release workflow skills: **`create-mr`** (ticket-driven merge requests), **`backend-release`** (a full backend release run), **`k6-performance-tests`** (local k6 performance runs against a demo stack), and **`benchmark-writers`** (BenchmarkDotNet before/after comparisons for `dotstatsuite-core-getdata`'s CSV/JSON writers). | skill files under [`plugins/dotstat-workflow/`](plugins/dotstat-workflow/) |
+| **`dotstat-workflow`** | Cross-repo dev/release workflow skills: **`backend-dev-workflow`** (take a backend ticket end-to-end, dispatching to the leaf skills below), **`create-ticket`** (convention-following GitLab issues / work items), **`create-mr`** (ticket-driven merge requests), **`backend-local-test`** (spin up the demo backend and verify a getData / transfer / auth behaviour against a real stack with one small fixture), **`backend-release`** (a full backend release run), **`benchmark-writers`** (BenchmarkDotNet before/after comparisons for `dotstatsuite-core-getdata`'s CSV/JSON writers), and **`k6-performance-tests`** (local k6 performance runs against a demo stack). | skill files under [`plugins/dotstat-workflow/`](plugins/dotstat-workflow/) |
 
 ## Why a dedicated repo
 
@@ -53,21 +53,6 @@ usage, verification, and troubleshooting are in each plugin's own README/USAGE.
 
 ## Staying up to date
 
-> **One-time migration (2026-07-13): re-point installs from `develop` to `master`.**
-> This repo switched to a single `master` branch and **`develop` was deleted**. A
-> marketplace **added before this date** still tracks the gone `develop` branch, so
-> `/plugin marketplace update dotstat-ai` will not roll forward to new versions.
-> Re-point it once (in an interactive session), pinned to `master`:
-> ```
-> /plugin marketplace remove dotstat-ai
-> /plugin marketplace add https://gitlab.com/sis-cc/dotstatsuite-ai-toolkit.git#master
-> /plugin install dotstat-workflow@dotstat-ai
-> /plugin install sdmx-expert@dotstat-ai
-> ```
-> Plugins are cached by version, so a plain `update` skips a plugin whose version
-> is unchanged; re-adding pinned to `master` and re-installing pulls the current
-> versions. New installs (default branch is now `master`) need no action.
-
 `dotstat-ai` is a third-party marketplace, so Claude Code does **not** update it
 automatically by default (only Anthropic's own marketplace does). Two options:
 
@@ -91,10 +76,13 @@ entry under `extraKnownMarketplaces` in managed settings.)
 plugins/
   sdmx-expert/                      # domain-expert plugin (agent + skill + command)
   dotstat-workflow/                 # workflow plugin
+    skills/backend-dev-workflow/    #   take a backend ticket end-to-end (orchestrator)
+    skills/create-ticket/           #   convention-following GitLab issues / work items
     skills/create-mr/               #   ticket-driven merge requests
+    skills/backend-local-test/      #   verify a getData/transfer/auth behaviour on a live demo stack
     skills/backend-release/         #   full backend release run
-    skills/k6-performance-tests/    #   local k6 performance runs against a demo stack
     skills/benchmark-writers/       #   BenchmarkDotNet before/after writer comparisons
+    skills/k6-performance-tests/    #   local k6 performance runs against a demo stack
 ```
 
 ## Versioning and updates (read before changing a plugin)
@@ -104,13 +92,15 @@ Code copies installed plugins into a local cache
 (`~/.claude/plugins/cache/<marketplace>/<plugin>/<version>/`) and only replaces
 that copy when the version changes. Consequences:
 
-- **Any merged change under `plugins/<name>/` (skills, agents, commands, docs
-  the skill reads) MUST bump that plugin's version in the same MR** — in both
-  its `.claude-plugin/plugin.json` and the marketplace entry in
-  `.claude-plugin/marketplace.json` — plus a `CHANGELOG.md` line. A content
-  change **without** a bump is a silent no-op for everyone already installed:
-  they keep the cached old copy forever, even after running a marketplace
-  update. Patch for fixes/wording, minor for new skills/behavior.
+- **Any change under `plugins/<name>/` (skills, agents, commands, docs
+  the skill reads) MUST bump that plugin's version in the same commit/MR** — in
+  its `.claude-plugin/plugin.json`, the **single source of truth** for the
+  version; do **not** add `version` to the plugin's entry in
+  `.claude-plugin/marketplace.json` (`plugin.json` always wins, so a value there
+  is dead weight that can silently mask it) — plus a `CHANGELOG.md` line. A
+  content change **without** a bump is a silent no-op for everyone already
+  installed: they keep the cached old copy forever, even after running a
+  marketplace update. Patch for fixes/wording, minor for new skills/behavior.
 - **Updates are not automatic by default.** `dotstat-ai` is a third-party
   marketplace, so its auto-update defaults to **off** — a merged content change
   does not reach already-installed users until they refresh the marketplace
