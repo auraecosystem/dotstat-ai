@@ -1,7 +1,7 @@
 {
   "name": "dotstat-workflow",
-  "version": "0.4.0",
-  "description": "Cross-repo dev/release workflow skills for the .Stat Suite: create-mr (ticket-driven merge requests), backend-release (full backend release run), k6-performance-tests (local k6 performance runs against a demo stack), benchmark-writers (BenchmarkDotNet before/after comparisons for dotstatsuite-core-getdata's CSV/JSON writers), and backend-local-test (spin up the demo backend and verify a specific getData/transfer/auth behaviour against a real stack with one small fixture).",
+  "version": "0.5.0",
+  "description": "Cross-repo dev/release workflow skills for the .Stat Suite: create-mr (ticket-driven merge requests), create-ticket (convention-following GitLab issues/work items), backend-release (full backend release run), k6-performance-tests (local k6 performance runs against a demo stack), benchmark-writers (BenchmarkDotNet before/after comparisons for dotstatsuite-core-getdata's CSV/JSON writers), and backend-local-test (spin up the demo backend and verify a specific getData/transfer/auth behaviour against a real stack with one small fixture).",
   "author": {
     "name": "Balazs Szilagyi",
     "email": "szilagyi.balazs82@gmail.com"
