@@ -53,6 +53,21 @@ usage, verification, and troubleshooting are in each plugin's own README/USAGE.
 
 ## Staying up to date
 
+> **One-time migration (2026-07-13): re-point installs from `develop` to `master`.**
+> This repo switched to a single `master` branch and **`develop` was deleted**. A
+> marketplace **added before this date** still tracks the gone `develop` branch, so
+> `/plugin marketplace update dotstat-ai` will not roll forward to new versions.
+> Re-point it once (in an interactive session), pinned to `master`:
+> ```
+> /plugin marketplace remove dotstat-ai
+> /plugin marketplace add https://gitlab.com/sis-cc/dotstatsuite-ai-toolkit.git#master
+> /plugin install dotstat-workflow@dotstat-ai
+> /plugin install sdmx-expert@dotstat-ai
+> ```
+> Plugins are cached by version, so a plain `update` skips a plugin whose version
+> is unchanged; re-adding pinned to `master` and re-installing pulls the current
+> versions. New installs (default branch is now `master`) need no action.
+
 `dotstat-ai` is a third-party marketplace, so Claude Code does **not** update it
 automatically by default (only Anthropic's own marketplace does). Two options:
 

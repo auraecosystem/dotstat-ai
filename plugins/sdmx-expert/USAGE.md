@@ -129,8 +129,8 @@ The value is in the references. To improve the expert, edit Markdown — no code
 ### Releasing an update to the team
 
 1. Edit references / persona.
-2. Bump `version` in **both** `plugins/sdmx-expert/.claude-plugin/plugin.json` **and** the `sdmx-expert` entry in `.claude-plugin/marketplace.json`.
-3. Commit + MR per the team workflow (ticket-linked, branch off `origin/develop`; `master` is the release branch). See the root `README.md` and the `create-mr` skill.
+2. Bump `version` in `plugins/sdmx-expert/.claude-plugin/plugin.json` (the single source of truth for the plugin version) and add a `CHANGELOG.md` line. Do **not** add `version` to the `sdmx-expert` entry in `.claude-plugin/marketplace.json` — `plugin.json` always wins, so a value there is dead weight that can silently mask it.
+3. Commit per the team workflow (ticket-linked). This repo is **single-branch**: `master` is the only long-lived branch and the default, and **direct commits to `master` are allowed** for this fast-moving internal repo (open an MR off `origin/master` only if a change wants review). See the root `README.md` and the `create-mr` skill.
 4. Teammates run `/plugin marketplace update dotstat-ai` and upgrade.
 5. If the change is substantive, refresh the claude.ai Project knowledge for the PM channel too (see `PM-CLAUDE-AI-SETUP.md`).
 
