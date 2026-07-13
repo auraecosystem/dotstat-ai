@@ -18,10 +18,12 @@ Full reference: `CONTRIBUTING.md` and `ai/stat-suite-common.md` in
 ## 1. Target branch (fixed per repo)
 
 - **`develop`** for all repos, **except `dotstatsuite-documentation`,
-  `dotstatsuite-quality-assurance`, and `dotstatsuite-kube-core-rp` → `master`**
-  (the three repos with no `develop` branch). Note: `dotstatsuite-docker-compose`
-  has a `develop` (its `origin/HEAD` points at `master`, but `develop` is the
-  integration branch — target `develop`).
+  `dotstatsuite-quality-assurance`, `dotstatsuite-kube-core-rp`, and
+  `dotstatsuite-ai-toolkit` → `master`** (the repos with no `develop` branch;
+  for `dotstatsuite-ai-toolkit` see the direct-commit special rule in §5 — an MR
+  is optional there). Note: `dotstatsuite-docker-compose` has a `develop` (its
+  `origin/HEAD` points at `master`, but `develop` is the integration branch —
+  target `develop`).
 
 ### `dotstatsuite-kube-core-rp`: one MR per environment (qa vs staging)
 

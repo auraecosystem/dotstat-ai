@@ -42,7 +42,7 @@ From Claude Code:
 /plugin install dotstat-workflow@dotstat-ai
 ```
 
-Installs come from the repo's **default branch, `develop`** — the toolkit's
+Installs come from the repo's **default branch, `master`** — the toolkit's
 distribution channel, where every shipped change lands with a version bump. To
 pin a specific branch or tag instead, append it to the URL, e.g.
 `…/dotstatsuite-ai-toolkit.git#<branch-or-tag>`.
@@ -110,8 +110,11 @@ that copy when the version changes. Consequences:
 
 ## Contributing
 
-Ticket-linked change per the .Stat Suite workflow: branch off `origin/develop`
-(the integration branch; `master` is the release branch), one commit per concern
-ending with the ticket URL, open an MR into `develop`. **Every MR that touches
-`plugins/<name>/` bumps that plugin's version** (see *Versioning and updates*
-above) and adds a `CHANGELOG.md` line.
+Ticket-linked change per the .Stat Suite workflow. `master` is the only
+long-lived branch and the default — **merge = release**: anything on `master`
+ships on the next marketplace update. Because this is a fast-moving, internal,
+not-yet-released repo used only by the team, **direct commits to `master` are
+allowed — no MR required**; still end each commit with the ticket URL. Open an MR
+(off `origin/master`, targeting `master`) only when a larger or riskier change
+wants review. **Every change that touches `plugins/<name>/` bumps that plugin's
+version** (see *Versioning and updates* above) and adds a `CHANGELOG.md` line.
