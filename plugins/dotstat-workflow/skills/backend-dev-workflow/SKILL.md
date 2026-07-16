@@ -71,10 +71,14 @@ ticket URL, build/test, push, open the MR. For **cross-repo** changes, follow it
 NuGet ordering (producer prerelease → consumer bump), one MR per repo, all linked to the
 ticket.
 
-### 6. Hand off
-Move the ticket to the next Dev-DoD stage (`s::peer-review` → `s::qa`) per the issue
-process, and summarise for the reviewer what was changed, how it was verified (which local
-checks ran and their result), and anything skipped.
+### 6. Hand off — the developer's author review comes first
+The MRs from `create-mr` are **drafts**: the developer reviews the AI-produced diff in the
+GitLab MR UI and **removes the Draft marker as their author sign-off** (fix anything they
+flag in inline comments and push to the same branch first). Only after the MR(s) are marked
+ready, move the ticket to `s::peer-review`; the later `s::qa` move belongs to the peer
+reviewer per the issue process. Summarise — in the MR description and for the developer —
+what was changed, how it was verified (which local checks ran and their result), and
+anything skipped.
 
 ## Guardrails
 

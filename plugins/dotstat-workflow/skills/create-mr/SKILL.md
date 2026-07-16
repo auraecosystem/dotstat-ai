@@ -91,16 +91,26 @@ git switch -c {ticketID}_{short_description_with_underscores} origin/<target>
     in `.claude-plugin/marketplace.json`: `plugin.json` always wins, so a version
     set there is dead weight that can silently mask the real one.
 
-## 6. Push + open the MR
+## 6. Push + open the MR — as a draft
 
 ```sh
 git push -u origin <branch>
-glab mr create --title "<title>" --description "<summary + ticket link>" \
+glab mr create --draft --title "<title>" --description "<summary + ticket link>" \
   --target-branch <target> --yes
 ```
 
-- The MR description should summarize the change and link the ticket.
-- **Move the ticket to `s::peer-review`** once the MR(s) for it are open:
+- **Always open the MR as a draft.** The developer reviews the AI-produced diff in
+  the GitLab MR UI (with the pipeline result), leaves inline comments for anything
+  to fix (fix and push to the same branch), and **removes the Draft marker as their
+  author sign-off**. Never mark the MR ready yourself.
+- The MR description should summarize the change, link the ticket, and state how the
+  change was verified (which checks ran and their result) and anything skipped.
+
+## 7. After the developer marks the MR(s) ready
+
+- **Only then move the ticket to `s::peer-review`** (a draft is not yet in peer
+  review — the ticket stays `s::implement` while drafts are open; for a multi-repo
+  ticket, move it when the whole MR set is ready):
   ```sh
   glab issue update <iid> -R sis-cc/.stat-suite/<repo> --unlabel "s::implement" --label "s::peer-review"
   ```
