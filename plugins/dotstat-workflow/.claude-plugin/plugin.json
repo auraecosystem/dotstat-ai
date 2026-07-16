@@ -1,6 +1,6 @@
 {
   "name": "dotstat-workflow",
-  "version": "0.8.0",
+  "version": "0.8.1",
   "description": "Cross-repo dev/release workflow skills for the .Stat Suite: backend-dev-workflow (take a backend ticket end-to-end via the leaf skills), create-mr (ticket-driven merge requests), create-ticket (convention-following GitLab issues/work items), backend-release (full backend release run), k6-performance-tests (local k6 performance runs against a demo stack), benchmark-writers (BenchmarkDotNet before/after comparisons for dotstatsuite-core-getdata's CSV/JSON writers), and backend-local-test (spin up the demo backend and verify a specific getData/transfer/auth behaviour against a real stack with one small fixture).",
   "author": {
     "name": "Balazs Szilagyi",

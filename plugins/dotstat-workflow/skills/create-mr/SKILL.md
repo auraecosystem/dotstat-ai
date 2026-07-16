@@ -100,6 +100,13 @@ glab mr create --title "<title>" --description "<summary + ticket link>" \
 ```
 
 - The MR description should summarize the change and link the ticket.
+- **Move the ticket to `s::peer-review`** once the MR(s) for it are open:
+  ```sh
+  glab issue update <iid> -R sis-cc/.stat-suite/<repo> --unlabel "s::implement" --label "s::peer-review"
+  ```
+  The ticket workflow labels move `s::review` → `s::implement` → `s::peer-review` →
+  `s::qa` → `s::release`. Note that `s::review` is the **pre-implementation**
+  PM/requirements stage — never use it for code review.
 
 ### If `glab mr create` fails with 403 / targets a fork
 
