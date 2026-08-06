@@ -85,7 +85,9 @@ anything skipped.
 - **Thin orchestrator:** invoke the leaf skills; keep their logic in them. Do not duplicate
   or weaken their checks.
 - Backend/.NET only — for JavaScript/front-end work this does not apply.
-- **No AI attribution** anywhere; every commit/MR ends with the ticket URL.
+- **No AI attribution** anywhere; every commit/MR ends with the ticket URL — and that
+  is the only ticket referenced in linkable form (neutralize mentions of other
+  tickets; see `create-mr`).
 - Honest reporting: if tests fail or a verification step was skipped, say so.
 
 ## Related skills

@@ -69,6 +69,11 @@ git switch -c {ticketID}_{short_description_with_underscores} origin/<target>
   ```
   Short description of the change <ticket-url>
   ```
+- That ticket URL is the **only** ticket allowed in linkable form. GitLab
+  cross-references every `#N` / URL mention (full URLs too), which would list
+  this MR on the other ticket's page. Mention any other ticket in non-linking
+  form: escaped (`\#123`), plain text ("work item 878 in transfer"), or a URL
+  in backticks.
 
 ## 5. Verify
 
@@ -105,6 +110,11 @@ glab mr create --draft --title "<title>" --description "<summary + ticket link>"
   author sign-off**. Never mark the MR ready yourself.
 - The MR description should summarize the change, link the ticket, and state how the
   change was verified (which checks ran and their result) and anything skipped.
+- **Own-ticket-only references** in the MR title, description, and any later
+  comments: only this MR's ticket may appear as `#N` or a URL. Neutralize
+  mentions of other tickets (escaped `\#N`, plain text, or a backticked URL) so
+  the MR does not surface on unrelated tickets' pages; keep a live link only
+  when the relation is genuinely intended (dependency, follow-up, split-off).
 
 ## 7. After the developer marks the MR(s) ready
 
