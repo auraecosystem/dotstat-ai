@@ -68,12 +68,12 @@ The `s::` family mirrors the production-cycle stages. It is scoped, so a ticket 
 one at a time.
 
 ```
-s:: scheduled backlog  →  s::review  →  s::implement  →  s::peer-review  →  s::qa  →  s::release
+s::scheduled backlog  →  s::review  →  s::implement  →  s::peer-review  →  s::qa  →  s::release
 ```
 
 | Label | Meaning (GitLab description, verbatim) | Who acts |
 |---|---|---|
-| `s:: scheduled backlog` | "status=scheduled backlog represents short-term release strategy" | PM — see [[dotstat-roadmap-and-releases]] |
+| `s::scheduled backlog` | "status=scheduled backlog represents short-term release strategy" | PM — see [[dotstat-roadmap-and-releases]] |
 | `s::review` | "status=review. Ticket is to be or is being reviewed for comprehension and feasibility before implementation" | PM first, then Dev |
 | `s::implement` | "status=implement. The ticket is to be or is being implemented" | PM (specs) or Dev (code) |
 | `s::peer-review` | "status=peer-review. The implementation of the ticket is to be or is being peer-reviewed" | PO peer / Lead Dev |
@@ -84,8 +84,10 @@ s:: scheduled backlog  →  s::review  →  s::implement  →  s::peer-review  �
 Code review is `s::peer-review`. This has been mis-set in practice; if you see a ticket with an
 open MR sitting in `s::review`, that is a mistake worth flagging, not a signal.
 
-Note the leading space in **`s:: scheduled backlog`** (all other `s::` labels have none). Copy it
-exactly or `glab` will reject the label.
+All `s::` labels are written with no space after the `::`. (They previously carried stray spaces —
+`s:: scheduled backlog`, `Sec. severity:: critical`, `Sec. severity:: high` — which have since been
+renamed. Any older note, saved query, board filter or script using the spaced forms will no longer
+match; verify against the live label set before relying on one.)
 
 Two labels interrupt the flow rather than advancing it:
 
@@ -132,7 +134,7 @@ live list before applying (see [[pm-sources-map]]).
 **`pm::to-do` / `pm::in-progress`** are a different thing again: an unscoped-in-meaning pair used
 as the PM's own queue *on the delivery boards*. They appear as lists on the ".NET/SQL
 development" (`1200473`), "JavaScript development" (`1200479`) and "Accessibility Focus Group"
-(`9616797`) boards, sitting **between** `s:: scheduled backlog` and `s::review` — i.e. the PM's
+(`9616797`) boards, sitting **between** `s::scheduled backlog` and `s::review` — i.e. the PM's
 staging area before a ticket is handed to the teams.
 
 **`product-management`** — "Ticket is attributed to product management team." This is the
@@ -148,9 +150,9 @@ Group-level boards under `sis-cc` (and one under `sis-cc/.stat-suite`):
 | Board | id | Lists | Use it for |
 |---|---|---|---|
 | **PM - Activities (new)** | `9651710` | the five `pm::` activity labels | Seeing PM work by activity, not by delivery stage |
-| **.NET/SQL development** | `1200473` | `s:: scheduled backlog`, `pm::to-do`, `pm::in-progress`, then `s::review` → `s::release` | Driving backend delivery |
+| **.NET/SQL development** | `1200473` | `s::scheduled backlog`, `pm::to-do`, `pm::in-progress`, then `s::review` → `s::release` | Driving backend delivery |
 | **JavaScript development** | `1200479` | same shape | Driving front-end delivery |
-| **All development** | `834539` | `wish list`, `s:: scheduled backlog`, `s::review` → `s::release` | The whole pipeline in one view (the "Kanban boards" the flight planner links) |
+| **All development** | `834539` | `wish list`, `s::scheduled backlog`, `s::review` → `s::release` | The whole pipeline in one view (the "Kanban boards" the flight planner links) |
 | **Wish List** | `9337422` | `t::enhancement`, `t::feature`, `t::documentation`, `t::DevSecOps`, `t::refactoring`, `t::Innovation Lab` | Grooming the unscheduled demand pool by type |
 | **Support by siscc members** | `9342444` | one list per `<ORG> request` label | Seeing demand by member organisation |
 | **Support** | `7521347` | `s::review` → `s::qa` | Support tickets in flight |

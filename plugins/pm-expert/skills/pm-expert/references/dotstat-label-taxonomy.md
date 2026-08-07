@@ -4,13 +4,17 @@ Labels are how this team routes, prioritises and reports. Getting them wrong is 
 missing board label makes a ticket **invisible to the team that must do the work**.
 
 Descriptions below are quoted from the live GitLab label set on the `sis-cc` group and the
-`sis-cc/.stat-suite` subgroup. ⚠️ **Label sets drift** — the two groups already differ slightly
-(`OECD-PAC` and `UNData Portal` exist on the subgroup only), and individual projects can add
-their own. **Verify against the target project before applying** (see [[pm-sources-map]]);
-`glab issue create` errors out on a label the project doesn't have.
+`sis-cc/.stat-suite` subgroup. ⚠️ **Label sets drift — including renames of existing labels.** The
+two groups differ slightly (`OECD-PAC` and `UNData Portal` exist on the subgroup only), individual
+projects can add their own, and names themselves change: `s:: scheduled backlog`,
+`Sec. severity:: critical` and `Sec. severity:: high` were **renamed to drop their stray spaces**
+and are now `s::scheduled backlog`, `Sec. severity::critical` and `Sec. severity::high`. A rename
+silently breaks every saved query, board filter and script using the old string. **Verify against
+the target project before applying** (see [[pm-sources-map]]); `glab issue create` errors out on a
+label the project doesn't have.
 
 Related: [[dotstat-product-process]] (the `s::` and `pm::` lifecycles in detail),
-[[dotstat-roadmap-and-releases]] (`wish list`, `s:: scheduled backlog`, milestones).
+[[dotstat-roadmap-and-releases]] (`wish list`, `s::scheduled backlog`, milestones).
 
 ---
 
@@ -74,9 +78,9 @@ Note the exact spelling **`t::techn. design`** (abbreviated, with the full stop)
 
 ## `s::` — workflow status
 
-`s:: scheduled backlog` (note the leading space) → `s::review` → `s::implement` →
-`s::peer-review` → `s::qa` → `s::release`. Full semantics, ownership and the common `s::review`
-mis-set in [[dotstat-product-process]].
+`s::scheduled backlog` → `s::review` → `s::implement` → `s::peer-review` → `s::qa` →
+`s::release`. Full semantics, ownership and the common `s::review` mis-set in
+[[dotstat-product-process]].
 
 Flow interrupts: **`RED BIN`** (a problem with the ticket itself — stop and resolve) and
 **`on hold`** ("due to an external dependency on the project").
@@ -112,11 +116,11 @@ field.
 | `P1` | "Priority 1" | Explicit top priority — refines *within* a tier |
 | `P2` | "Priority 2" | Explicit second tier — refines *within* a tier |
 | `wish list` | "Wish list of feature requests and enhancements" | The unscheduled demand pool |
-| `s:: scheduled backlog` | "represents short-term release strategy" | Committed to the near-term plan |
+| `s::scheduled backlog` | "represents short-term release strategy" | Committed to the near-term plan |
 | `2025`, `2026` | *(no description)* | Year-planning tags |
 | `Beta` | *(no description)* | |
 | `Hotfix` | "fixing a critical bug in production (master branch)" | Bypasses the normal cadence |
-| `Sec. severity:: critical` / `:: high` | "Security severity: critical / high" | Note the space after `::` |
+| `Sec. severity::critical` / `Sec. severity::high` | "Security severity: critical / high" | Escalates independently of the tier order |
 | `security` | "Dotstat security related issues" | |
 
 **Two label families are not used and must be ignored:** `gravity::1` / `::2` / `::3`, and GitLab

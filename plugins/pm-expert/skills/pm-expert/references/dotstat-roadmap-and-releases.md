@@ -65,7 +65,7 @@ Distinct from the roadmap: these describe how close a ticket is to being deliver
 | Tier | Where | What it means |
 |---|---|---|
 | **Wish list** | `wish list` label — [board `9337422`](https://gitlab.com/groups/sis-cc/-/boards/9337422), and the [full list](https://gitlab.com/groups/sis-cc/-/issues?label_name%5B%5D=wish+list&scope=all&sort=weight_desc&state=opened) | "The full list of recorded feature requests and feature enhancements." Unscheduled demand. |
-| **Scheduled backlog** | `s:: scheduled backlog` — [Milestones board `7061159`](https://gitlab.com/groups/sis-cc/.stat-suite/-/boards/7061159) | "Our short-term delivery strategy for the upcoming evolutions." Each milestone "will be an attempt to produce a .NET/SQL or a JavaScript release." |
+| **Scheduled backlog** | `s::scheduled backlog` — [Milestones board `7061159`](https://gitlab.com/groups/sis-cc/.stat-suite/-/boards/7061159) | "Our short-term delivery strategy for the upcoming evolutions." Each milestone "will be an attempt to produce a .NET/SQL or a JavaScript release." |
 | **In progress** | the [Kanban boards](https://gitlab.com/groups/sis-cc/-/boards/834539) | Milestone(s) currently being worked. |
 
 **Ignore issue weight.** The documentation's wish-list link carries `sort=weight_desc`, but

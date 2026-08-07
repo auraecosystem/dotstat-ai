@@ -170,9 +170,9 @@ Then, within its tier, cite the evidence (`dotstat-label-taxonomy.md`) and say w
 
 - How many member organisations have asked for this (count the requester labels across related
   tickets — the strongest evidence below the tier order).
-- Security severity (`Sec. severity:: critical` / `:: high`)?
+- Security severity (`Sec. severity::critical` / `Sec. severity::high`)?
 - Explicit priority (`P1`, `P2`)?
-- Which demand tier: `wish list` (unscheduled) or `s:: scheduled backlog` (committed near term)?
+- Which demand tier: `wish list` (unscheduled) or `s::scheduled backlog` (committed near term)?
 
 Don't apply `gravity::1/2/3` or set an issue weight — neither is used in this process.
 

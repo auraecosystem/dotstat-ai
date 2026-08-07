@@ -29,7 +29,7 @@ be a vibe ranking.
 Establish what set you're triaging, and confirm it with the user if ambiguous:
 
 - The **wish list** (`wish list` label) — unscheduled demand.
-- The **scheduled backlog** (`s:: scheduled backlog`) — the near-term plan.
+- The **scheduled backlog** (`s::scheduled backlog`) — the near-term plan.
 - A **board column** — e.g. `pm::to-do`, `pm::Understand the users`, `s::review`.
 - One **organisation's** requests — e.g. `OECD request`.
 - A **milestone's** current contents.
@@ -134,10 +134,10 @@ the evidence and **say which signals you used**:
   than an organisation's request, say which instrument produced it — survey, feedback form,
   interview, usability test — because a recorded one-on-one is depth from a doubly self-selected
   pool, not representative sampling, and shouldn't be presented as breadth.
-- **Security severity** — `Sec. severity:: critical` / `:: high` escalate independently.
+- **Security severity** — `Sec. severity::critical` / `Sec. severity::high` escalate independently.
 - **Explicit priority** — `P1`, `P2`.
 - **Planning horizon** — `2025` / `2026` tags, often the MLG vote's period.
-- **Current tier** — `wish list` vs `s:: scheduled backlog`.
+- **Current tier** — `wish list` vs `s::scheduled backlog`.
 
 **Ignore issue weight.** The documented wish-list link sorts by `weight_desc`, but weight is no
 longer used in this process. Don't rank on it, don't report it, and don't describe the wish list

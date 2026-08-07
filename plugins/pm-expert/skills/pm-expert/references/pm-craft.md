@@ -118,10 +118,10 @@ the signals available. Say which ones you used:
 | Signal | Where it comes from | How it counts |
 |---|---|---|
 | **Demand breadth** | Count of distinct `<ORG> request` labels across related tickets | The strongest evidence available below the tier order, and the consortium's own logic. Countable — this is what an MLG proposal should be built on. |
-| **Security severity** | `Sec. severity:: critical` / `:: high` | Escalates independently of the tiers. |
+| **Security severity** | `Sec. severity::critical` / `Sec. severity::high` | Escalates independently of the tiers. |
 | **Explicit priority** | `P1`, `P2` | Direct, but sparsely applied. Refines within a tier. |
 | **Year tags** | `2025`, `2026` | Planning horizon — often the MLG vote's period. |
-| **Tier of demand** | `wish list` vs `s:: scheduled backlog` | Where it already sits. |
+| **Tier of demand** | `wish list` vs `s::scheduled backlog` | Where it already sits. |
 | **Requester weight** | `OECD platform`, `OECD migration success`, `Eurostat` dependency | Context, not a trump card. |
 
 **Not used — ignore them:** the `gravity::1/2/3` labels and GitLab issue **weight**. Neither is
