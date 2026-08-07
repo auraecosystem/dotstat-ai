@@ -137,6 +137,8 @@ team for the current version rather than assuming:
 | **API users survey** | — | ticket `dotstatsuite-documentation#204` |
 | **Monthly user feedback epic** | **GitLab** | **Yes** — the one node that is queryable |
 | Design workshop material | Figma / PPT / Miro | No |
+| **Release newsletter** | **Mailchimp** (sent as SIS-CC from `newsletter@siscc.org`) | No — drafting only; sending is a human act against a real subscriber list. Past editions are linked in each newsletter's footer and alongside the changelog |
+| Mandatory operation changelog | linked from the newsletter | Check `dotstatsuite-documentation` |
 
 Find the monthly feedback epic and user-research work in GitLab:
 

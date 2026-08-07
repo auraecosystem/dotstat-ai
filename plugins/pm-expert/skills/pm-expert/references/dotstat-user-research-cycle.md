@@ -149,7 +149,7 @@ UCD cycle expressed as GitLab labels:
 | **Concept + Design** | `pm::Design solutions` | "Generate creative ideas to solve the problem with the creation of tangible solutions to test with users." |
 | **Test** | `pm::Test and Iterate` | "Validate the design by gathering feedback and improving it." |
 | **Develop** | `pm::Manage` | "PM activities part of the software delivery lifecycle (SDLC)." |
-| **Comms** (+ release) | `pm::5.Release and Communicate` | "Perform basic functional testing, ensure non-regressions, document updates, prepare communication materials, and publish reports for each release." |
+| **Comms** (+ release) | `pm::5.Release and Communicate` | "Perform basic functional testing, ensure non-regressions, document updates, prepare communication materials, and publish reports for each release." — the "communication materials" are concretely the **SIS-CC Mailchimp newsletter**, the changelog entry and, where deployer action is needed, the mandatory operation changelog ([[dotstat-roadmap-and-releases]] §4) |
 | **Measure / Support** | `pm::6.Monitor and Improve` | "Continuously optimize the product based on user feedback." |
 
 This mapping **resolves the numbering puzzle**: the six activities are an ordered 1–6 lifecycle

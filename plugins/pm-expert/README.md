@@ -16,11 +16,11 @@ GitLab state. Where the documentation and the live state disagree, the reference
 | Component | What it is | When it's used |
 |---|---|---|
 | **`pm-expert` agent** | An isolated-context PM persona (Read/Grep/Glob/Bash/WebFetch/WebSearch/Skill — read-only against GitLab) | Ask it directly for a grounded, sourced recommendation without spending your main context. Invoke with the Agent tool, or via `/pm-expert:ask-pm`. |
-| **`pm-expert` skill** | The knowledge core: `SKILL.md` + six `references/*.md` | Any agent — including subagents already deep in a task — can invoke it to load PM grounding mid-work. |
+| **`pm-expert` skill** | The knowledge core: `SKILL.md` + seven `references/*.md` | Any agent — including subagents already deep in a task — can invoke it to load PM grounding mid-work. |
 | **`shape-request` skill** | Raw request → well-formed, labelled, prioritised work item | Turning an email, complaint, meeting note or idea into something that passes PM review first time. |
 | **`triage-backlog` skill** | Cluster, dedupe, count demand, prioritise, propose milestone scope | Grooming the wish list, planning a milestone, analysing demand across member organisations. |
 | **`review-spec` skill** | Review a ticket against the literal PO DoDs and the requirements checklist | Before Design or Dev picks it up; when a ticket keeps coming back. |
-| **`release-communication` skill** | Changelog entries, release notes, milestone and stakeholder summaries | Communicating what shipped, to implementers or governance. |
+| **`release-communication` skill** | The SIS-CC Mailchimp newsletter, changelog entries, release notes, milestone and stakeholder summaries | Communicating what shipped, to implementers or governance. |
 | **`/pm-expert:ask-pm` command** | A thin entry point: `/pm-expert:ask-pm <question>` | Quick one-off questions. |
 
 > **Namespacing:** Claude Code prefixes everything a plugin contributes with the plugin name. The
@@ -106,6 +106,6 @@ Several skills shell out to `glab`, so authenticate once with `glab auth login`.
 
 A PM who works in the browser rather than in Claude Code can get the same knowledge core as a
 **claude.ai Project**: use the `pm-expert` agent body as the custom instructions (trimmed of
-tool-specific lines) and upload the six `references/*.md` as Project knowledge. `pm-sources-map.md`
+tool-specific lines) and upload the seven `references/*.md` as Project knowledge. `pm-sources-map.md`
 is the one to adapt — its `glab` commands don't run in a browser, so replace them with the GitLab
 URLs. See `../sdmx-expert/PM-CLAUDE-AI-SETUP.md` for the same recipe written out in full.

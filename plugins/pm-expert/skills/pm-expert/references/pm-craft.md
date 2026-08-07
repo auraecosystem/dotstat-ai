@@ -200,13 +200,26 @@ Other evidence sources available here:
 
 | | **Implementers** (member organisations deploying the Suite) | **End users** (data users, statisticians) |
 |---|---|---|
-| Reads | flight planner, changelog, release notes, upgrade guidance | the product |
+| Reads | flight planner, changelog, release notes, upgrade guidance, the newsletter | the product, the newsletter |
 | Cares about | availability and approximate timing, breaking changes, upgrade cost, QA effort, maintenance window | can I find / understand / use the data; can I define / run / control my processes |
 | Register | plain, dated where honest, explicit about compatibility and about what is *not* promised | benefit-first, jargon-free |
 
 Release-note summary lines follow the changelog's register: **user-visible outcomes, one line
 each, no ticket numbers, no component names** ("Added download extended options", "Resolved API
 timeout"). Detail belongs in the per-component sections.
+
+**The newsletter is the one artefact serving both audiences at once**, which is why it has its own
+voice: warm and first-person plural, capability-first ("You can now…"), and translating every
+technical change into what it means for users. The house example, on an internal refactor:
+
+> "It sounds very 'technical' to many of you I guess, but what this means for users is: a simpler
+> deletion flow with fewer backend calls; a reduced risk of deadlock errors from duplicate cleanup
+> actions."
+
+That translation is also the entry test: **if you cannot write the "what this means for users"
+line, the item belongs in the changelog, not the newsletter.** The newsletter also credits
+contributing organisations by name — the consortium model made visible. Full anatomy and drafting
+process in the `release-communication` skill.
 
 ---
 

@@ -102,7 +102,7 @@ their menus.
 | An email/idea turned into a ticket | "turn this into a ticket" → **`shape-request`** |
 | A backlog groomed or a milestone planned | "triage the wish list" → **`triage-backlog`** |
 | A ticket checked before Dev picks it up | "review WI-123" → **`review-spec`** |
-| Release notes or a changelog entry | "draft the changelog for …" → **`release-communication`** |
+| A newsletter, release notes or a changelog entry | "draft the July newsletter" → **`release-communication`** |
 
 ### `/pm-expert` (skill) vs `/pm-expert:ask-pm` (command)
 
@@ -131,6 +131,8 @@ Triage the open wish list and tell me what belongs in the next JavaScript milest
 Review dotstatsuite-data-explorer#1764 — is it ready for dev?
 
 Draft the changelog entry and release notes for the current .NET milestone.
+
+Draft the newsletter edition covering the JavaScript and .NET releases that just shipped.
 ```
 
 ---
@@ -198,8 +200,12 @@ files in `dotstatsuite-quality-assurance`, imported by every repo's `CLAUDE.md`)
 
 ## 7. Limitations & caveats
 
-- **Advisory only.** It never creates or edits work items, comments, relabels, or publishes. Those
-  reach people; they need a human decision. Writes belong to `dotstat-workflow`.
+- **Advisory only.** It never creates or edits work items, comments, relabels, publishes, or
+  **sends the newsletter**. Those reach people; they need a human decision. Writes belong to
+  `dotstat-workflow`; loading copy into Mailchimp and hitting send is yours alone.
+- **Newsletter drafts are copy, not a finished edition.** It cannot produce the screenshots the
+  house style relies on, and it will list any `Documentation` link it could not resolve rather than
+  inventing one.
 - **Live state drifts.** Labels, boards and milestones change without notice. The plugin queries
   rather than assumes — but a reference note that hasn't been refreshed can still be stale. Trust
   the query, not the note.

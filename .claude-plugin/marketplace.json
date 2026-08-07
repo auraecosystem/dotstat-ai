@@ -30,12 +30,12 @@
     {
       "name": "pm-expert",
       "source": "./plugins/pm-expert",
-      "description": "Product-management expert for the .Stat Suite: agent + knowledge skill + /pm-expert:ask-pm command grounded in the team's documented product process (production cycle & PO Definitions of Done, the pm::/t::/s:: label taxonomy and boards, the order of precedence Support -> blocking Bugs -> MLG priorities, the MLG priority roadmap, the flight planner, milestones, the release & maintenance policy, the User-Centred Design cycle and User feedback flow), plus four PM workflow skills — shape-request (raw request to well-formed work item), triage-backlog (bucket by the tier order, count demand, propose milestone scope), review-spec (readiness review against the PO DoDs), and release-communication (changelog, release notes, stakeholder summaries).",
+      "description": "Product-management expert for the .Stat Suite: agent + knowledge skill + /pm-expert:ask-pm command grounded in the team's documented product process (production cycle & PO Definitions of Done, the pm::/t::/s:: label taxonomy and boards, the order of precedence Support -> blocking Bugs -> MLG priorities, the MLG priority roadmap, the flight planner, milestones, the release & maintenance policy, the User-Centred Design cycle and User feedback flow), plus four PM workflow skills — shape-request (raw request to well-formed work item), triage-backlog (bucket by the tier order, count demand, propose milestone scope), review-spec (readiness review against the PO DoDs), and release-communication (the SIS-CC Mailchimp newsletter, changelog, release notes, stakeholder summaries).",
       "author": {
         "name": "Jean-Baptiste Nonin"
       },
       "category": "knowledge",
-      "keywords": ["product-management", "dotstat", ".stat-suite", "gitlab", "backlog", "triage", "prioritisation", "roadmap", "milestone", "release-notes", "requirements", "acceptance-criteria", "user-story"]
+      "keywords": ["product-management", "dotstat", ".stat-suite", "gitlab", "backlog", "triage", "prioritisation", "roadmap", "milestone", "release-notes", "newsletter", "requirements", "acceptance-criteria", "user-story", "user-research"]
     }
   ]
 }

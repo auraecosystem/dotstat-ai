@@ -15,7 +15,7 @@ marketplace, `dotstat-ai` (`.claude-plugin/marketplace.json`), with three plugin
 |---|---|---|
 | **`sdmx-expert`** | An SDMX / .Stat domain expert: an agent, a skill, and the `/sdmx-expert:ask-sdmx` command, grounded in the SDMX standard and the .Stat (DotStat) implementation. | [`plugins/sdmx-expert/README.md`](plugins/sdmx-expert/README.md) · [USAGE](plugins/sdmx-expert/USAGE.md) |
 | **`dotstat-workflow`** | Cross-repo dev/release workflow skills: **`backend-dev-workflow`** (take a backend ticket end-to-end, dispatching to the leaf skills below), **`create-ticket`** (convention-following GitLab issues / work items), **`create-mr`** (ticket-driven merge requests), **`backend-local-test`** (spin up the demo backend and verify a getData / transfer / auth behaviour against a real stack with one small fixture), **`backend-release`** (a full backend release run), **`benchmark-writers`** (BenchmarkDotNet before/after comparisons for `dotstatsuite-core-getdata`'s CSV/JSON writers), and **`k6-performance-tests`** (local k6 performance runs against a demo stack). | skill files under [`plugins/dotstat-workflow/`](plugins/dotstat-workflow/) |
-| **`pm-expert`** | A .Stat Suite product-management expert: an agent, a knowledge skill and the `/pm-expert:ask-pm` command grounded in the team's documented process (production cycle & PO Definitions of Done, the `pm::`/`t::`/`s::` label taxonomy and boards, the flight planner, milestones, the release & maintenance policy), plus four PM workflow skills — **`shape-request`** (raw request → well-formed, labelled, prioritised work item), **`triage-backlog`** (cluster, count demand across member organisations, prioritise, propose milestone scope), **`review-spec`** (readiness review against the PO DoDs), and **`release-communication`** (changelog entries, release notes, stakeholder summaries). Advisory — it proposes; `dotstat-workflow` writes. | [`plugins/pm-expert/README.md`](plugins/pm-expert/README.md) · [USAGE](plugins/pm-expert/USAGE.md) |
+| **`pm-expert`** | A .Stat Suite product-management expert: an agent, a knowledge skill and the `/pm-expert:ask-pm` command grounded in the team's documented process (production cycle & PO Definitions of Done, the `pm::`/`t::`/`s::` label taxonomy and boards, the flight planner, milestones, the release & maintenance policy), plus four PM workflow skills — **`shape-request`** (raw request → well-formed, labelled, prioritised work item), **`triage-backlog`** (cluster, count demand across member organisations, prioritise, propose milestone scope), **`review-spec`** (readiness review against the PO DoDs), and **`release-communication`** (the SIS-CC Mailchimp newsletter, changelog entries, release notes, stakeholder summaries). Advisory — it proposes; `dotstat-workflow` writes. | [`plugins/pm-expert/README.md`](plugins/pm-expert/README.md) · [USAGE](plugins/pm-expert/USAGE.md) |
 
 ## Why a dedicated repo
 
@@ -90,7 +90,7 @@ plugins/
     skills/shape-request/           #   raw request -> well-formed, labelled, prioritised work item
     skills/triage-backlog/          #   cluster, count demand, prioritise, propose milestone scope
     skills/review-spec/             #   readiness review against the PO Definitions of Done
-    skills/release-communication/   #   changelog, release notes, stakeholder summaries
+    skills/release-communication/   #   newsletter, changelog, release notes, stakeholder summaries
 ```
 
 ## Versioning and updates (read before changing a plugin)

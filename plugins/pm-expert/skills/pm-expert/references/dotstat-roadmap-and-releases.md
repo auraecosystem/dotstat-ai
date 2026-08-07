@@ -139,11 +139,26 @@ a component release can be days away while the milestone that bundles it is mont
 
 ---
 
-## 4. The changelog format
+## 4. How a release is communicated — three channels
 
-Published at https://sis-cc.gitlab.io/dotstatsuite-documentation/changelog/. The policy gives the
-canonical shape — milestone header with a **milestone summary** in plain outcome language, then
-the individual component releases underneath, newest first:
+| Channel | What it is | Register |
+|---|---|---|
+| **Changelog** | The structured public record — `dotstatsuite-documentation`, published at https://sis-cc.gitlab.io/dotstatsuite-documentation/changelog/. Format below. | Terse, factual, complete |
+| **Newsletter** | The **SIS-CC release newsletter**, sent by the PM team via **Mailchimp** from `newsletter@siscc.org` to opted-in subscribers. Subject: *"The .Stat Suite Releases - \<Month Year\>"*. An edition covers **one release or groups several** (July 2026 carried JavaScript `gravity`, .NET `kiwi`, and two Excel Add-in versions). | Warm, benefit-first, illustrated |
+| **Mandatory operation changelog** | A separate document for changes requiring deployer action before upgrading. The newsletter links it prominently whenever a release carries mandatory operational changes — the `SemVer::major` counterpart in comms. | Imperative, specific |
+
+The newsletter is the channel most people actually read, and it is **selective**: an item belongs
+in it only if you can write what the change means for users. Everything else goes to the changelog.
+Its full anatomy, register and drafting process live in the **`release-communication`** skill.
+
+Previous editions are linked in each newsletter's footer, alongside the changelog — e.g.
+*.Stat Suite highlights - April 2026*, covering JavaScript `feynman`, .NET `jackfruit`, and Excel
+Add-in v3.4.0. Note the two observed title forms: *"Releases"* and *"highlights"*.
+
+### The changelog format
+
+The policy gives the canonical shape — milestone header with a **milestone summary** in plain
+outcome language, then the individual component releases underneath, newest first:
 
 ```txt
 ## Milestone "electron" - 2025-11-01

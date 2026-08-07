@@ -6,8 +6,9 @@ description: >-
   labelled or prioritised; the production cycle and the PO/PM Definitions of Done; the `s::`
   workflow, `pm::` activity and `t::` type label taxonomies and the boards they drive; the wish
   list vs scheduled backlog vs milestones; the flight-planner roadmap and how to communicate it;
-  the release & maintenance policy (milestone vs component releases, semver, hotfixes, the
-  blocking-issue test, the 9-month maintenance window); acceptance criteria and specification
+  how releases are communicated (the SIS-CC Mailchimp newsletter, the changelog, the mandatory
+  operation changelog); the release & maintenance policy (milestone vs component releases, semver,
+  hotfixes, the blocking-issue test, the 9-month maintenance window); acceptance criteria and specification
   quality; demand analysis across SIS-CC member organisations; or the DE / DLM / CORE product
   landscape and its personas. Also use to sanity-check a PM decision against what the documented
   process actually says.
@@ -119,7 +120,7 @@ request is one of these jobs rather than a question:
 | `pm-expert:shape-request` | Turn a raw request into a well-formed, labelled, prioritised work item (hands the GitLab write to `create-ticket`) |
 | `pm-expert:triage-backlog` | Review a set of tickets — cluster, dedupe, prioritise, recommend milestone content |
 | `pm-expert:review-spec` | Review a ticket/spec against the PO DoDs and the requirements checklist before it reaches Design/Dev |
-| `pm-expert:release-communication` | Draft changelog entries, release notes and stakeholder communication from milestone data |
+| `pm-expert:release-communication` | Draft the SIS-CC newsletter, changelog entries, release notes and stakeholder communication from milestone data |
 
 ## One-line orientation
 
