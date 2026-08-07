@@ -99,14 +99,18 @@ Flow interrupts: **`RED BIN`** (a problem with the ticket itself — stop and re
 
 ## Priority and demand signals
 
-There is **no single priority field**. Prioritisation is expressed through several overlapping
-labels, and a PM recommendation should read the whole set rather than one:
+**The order of precedence is fixed: Support → blocking Bugs → MLG priorities**, with everything
+else below all three. Full reasoning in [[pm-craft]] §3 — read it before making any prioritisation
+argument. The labels below express that order and refine within it; there is no single priority
+field.
 
 | Label | Description | How to read it |
 |---|---|---|
-| `P1` | "Priority 1" | Explicit top priority |
-| `P2` | "Priority 2" | Explicit second tier |
-| `MLG` | "Prioritisation assignment for the SIS-CC Management Level Group (MLG)" | Governance-level prioritisation — above the team's discretion |
+| `t::support` | "Refers to a reported issue that IS NOT a bug…" | **Tier 1** — comes before everything, including the roadmap |
+| `t::bug` + the blocking test | see [[dotstat-roadmap-and-releases]] | **Tier 2** *only if* it meets the policy's blocking definition |
+| `MLG` | "Prioritisation assignment for the SIS-CC Management Level Group (MLG)" | **Tier 3 — the priority roadmap.** The set of priorities voted by the SIS-CC Management Level Group each year or every two years. Not the team's to re-rank: surface it, don't reorder it |
+| `P1` | "Priority 1" | Explicit top priority — refines *within* a tier |
+| `P2` | "Priority 2" | Explicit second tier — refines *within* a tier |
 | `wish list` | "Wish list of feature requests and enhancements" | The unscheduled demand pool |
 | `s:: scheduled backlog` | "represents short-term release strategy" | Committed to the near-term plan |
 | `2025`, `2026` | *(no description)* | Year-planning tags |
@@ -120,8 +124,9 @@ issue **weight**. Don't read them, don't set them, and don't include them in a p
 argument — see [[dotstat-roadmap-and-releases]] on the leftover `weight_desc` sort in the
 documented wish-list URL.
 
-**The strongest real prioritisation signal is demand breadth** — how many member organisations
-have asked for the same thing. See the requester labels below.
+**Below the three tiers, the strongest evidence is demand breadth** — how many member
+organisations have asked for the same thing. It is also what an `MLG` roadmap proposal should be
+built on. See the requester labels below.
 
 ---
 

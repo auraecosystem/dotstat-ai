@@ -157,9 +157,10 @@ relevant one: `dotstatsuite-data-explorer`, `dotstatsuite-data-lifecycle-manager
 
 ## 6. Stakeholders and governance
 
-- **SIS-CC** — the consortium behind the Suite. Its **Management Level Group (MLG)** does
-  governance-level prioritisation; the `MLG` label marks tickets assigned to it. MLG-flagged
-  priorities are not the team's to re-rank.
+- **SIS-CC** — the consortium behind the Suite. Its **Management Level Group (MLG)** votes the
+  **priority roadmap** — each year, or every two years. The `MLG`-labelled set of work items *is*
+  that roadmap. It is not the team's to re-rank, and it sits below Support and blocking bugs in
+  the SDLC order of precedence — see [[pm-craft]] §3 and [[dotstat-roadmap-and-releases]] §1.
 - **Member organisations** — the requester labels in [[dotstat-label-taxonomy]] are the live
   stakeholder map: national statistical offices (ABS, BFS, CBS, INE Chile, INS_TN, SNZ, STATCAN,
   STATEC), international organisations (FAO, ILO, UNICEF, World Bank, OECD, ECFIN), and others

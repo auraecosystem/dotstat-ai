@@ -119,6 +119,7 @@ prefer the command.
 /pm-expert:ask-pm we've had a hotfix request against a release from 11 months ago — what does the policy say?
 /pm-expert:ask-pm how many member organisations have asked for something like hierarchical codelist improvements?
 /pm-expert:ask-pm this ticket has no board label — what actually goes wrong?
+/pm-expert:ask-pm an MLG roadmap item is slipping because of support load — is that a problem?
 ```
 
 ```
@@ -212,6 +213,10 @@ files in `dotstatsuite-quality-assurance`, imported by every repo's `CLAUDE.md`)
   read. It knows the *shape* of the flow and what each artefact is for, and it knows the **Monthly
   user feedback epic** in GitLab is the one queryable node. For the rest, it will tell you to ask
   the UTF rather than guess.
+- **It cannot attend the MLG vote.** The `MLG`-labelled set is the priority roadmap, voted each
+  year or every two years. The plugin can read that set and build a demand-breadth case for what
+  *should* be proposed next time — it cannot tell you what will be voted, and it will not re-rank
+  what already was.
 - **It cannot see what isn't in GitLab.** Meeting outcomes, MLG decisions and community
   conversations that never landed on a ticket are invisible to it. If a priority was set in a
   room, tell it.

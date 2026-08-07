@@ -152,16 +152,27 @@ you, in the QA environment:
 **The PO "Implement" DoD requires a priority indication for every type of issue** — this is the
 most commonly skipped step, so don't skip it.
 
-Read the signals (`dotstat-label-taxonomy.md`), and say which ones you used:
+**Place it in the order of precedence first** (see `pm-craft.md` §3):
+
+> **1. Support** (`t::support`) → **2. blocking Bugs** → **3. MLG priorities** → everything else
+
+- Is it **support**? Then it sits in tier 1 — ahead of the roadmap.
+- Is it a **bug that meets the release policy's blocking test** (severe risk to the stability,
+  security, reliability or usability of the *production* system)? Then tier 2, and it is a
+  `Hotfix` conversation rather than a backlog one. If it does **not** meet the test, say so — a
+  serious-but-not-blocking bug ranks below the MLG roadmap.
+- Does it belong on the **priority roadmap**? `MLG` is the set voted by the SIS-CC Management
+  Level Group each year or every two years. Don't apply `MLG` yourself — it is a governance
+  decision. What you *can* do is build the case: state the demand-breadth evidence so the PM team
+  can put it to the next vote.
+
+Then, within its tier, cite the evidence (`dotstat-label-taxonomy.md`) and say what you used:
 
 - How many member organisations have asked for this (count the requester labels across related
-  tickets — the strongest evidence available).
-- Is it governance-assigned (`MLG`)? Then surface it; don't re-rank it.
-- Does it meet the release policy's **blocking-issue** test — severe risk to stability, security,
-  reliability or usability of the *production* system? If yes, it's a `Hotfix` conversation, not a
-  backlog conversation.
+  tickets — the strongest evidence below the tier order).
 - Security severity (`Sec. severity:: critical` / `:: high`)?
-- Which tier: `wish list` (unscheduled demand) or `s:: scheduled backlog` (committed near term)?
+- Explicit priority (`P1`, `P2`)?
+- Which demand tier: `wish list` (unscheduled) or `s:: scheduled backlog` (committed near term)?
 
 Don't apply `gravity::1/2/3` or set an issue weight — neither is used in this process.
 

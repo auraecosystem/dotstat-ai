@@ -83,28 +83,54 @@ Checklist for whether a ticket is ready to leave PM review (`s::review` → onwa
 
 ---
 
-## 3. Prioritisation — the signals this product actually has
+## 3. Prioritisation — the order of precedence
 
-There is no single priority field ([[dotstat-label-taxonomy]]). A defensible recommendation reads
-several signals together and **says which ones it used**:
+**There is a real order, and it is not "read the signals and judge".** Across the full SDLC, work
+is prioritised in three tiers:
 
-| Signal | Where it comes from | Weight |
+> ### 1. Support → 2. blocking Bugs → 3. MLG priorities
+
+| Tier | What it is | Why it comes first |
 |---|---|---|
-| **Demand breadth** | Count of distinct `<ORG> request` labels across related tickets | Strongest available evidence. Countable, and it is the consortium's own logic. |
-| **Governance assignment** | `MLG` | Above the team's discretion — don't re-rank it, surface it. |
-| **Explicit priority** | `P1`, `P2` | Direct, but sparsely applied. |
-| **Blocking-ness** | The release policy's four-criteria definition (stability, security, reliability, usability of production) | Decides hotfix vs cadence — a policy test, not a judgement call. |
-| **Security severity** | `Sec. severity:: critical` / `:: high` | Escalates independently. |
-| **Year tags** | `2025`, `2026` | Planning horizon. |
-| **Tier** | `wish list` vs `s:: scheduled backlog` | Where it already sits. |
+| **1. Support** | `t::support` — questions, perceived slowness, misused features, anything a member organisation is stuck on. Explicitly *not* bugs. | Organisations are running production instances. Keeping them unblocked and answered precedes everything else — including the roadmap. |
+| **2. Blocking bugs** | `t::bug` **that meets the release policy's blocking test**: severe risk to the stability, security, reliability or usability of the production system — i.e. to continuity of operations. | It is a defined policy test, not a severity feeling. Meeting it triggers the `Hotfix` path; not meeting it does not. |
+| **3. MLG priorities** | `MLG` — the **priority roadmap**, voted by the SIS-CC Management Level Group each year or every two years. | This is the consortium's committed strategic direction. It outranks everything below, and it is not the team's to re-rank. |
+
+Everything else — non-blocking bugs, enhancements, features, refactoring, the `wish list` — sits
+**below** all three and is ordered on the evidence in §3b.
+
+Three consequences worth stating explicitly in a recommendation:
+
+- **Roadmap work yields to support and blocking bugs, not the other way round.** An MLG item
+  slipping because support load was heavy is the process working as designed, not a failure —
+  say so plainly rather than apologising for it.
+- **"Blocking" is a test, not an adjective.** Apply the four criteria before promoting a bug into
+  tier 2. A serious-but-not-blocking bug belongs below the MLG roadmap.
+- **`MLG` is the roadmap, not a flag on a ticket.** When someone asks "what's on the roadmap?",
+  the `MLG`-labelled set is the answer. Treat re-ranking it as out of scope; surface tensions to
+  the PM team instead of resolving them yourself.
+
+### 3b. Evidence for ordering within a tier — and for arguing into the roadmap
+
+Below the three tiers, and when shaping what should be *proposed* for the next MLG vote, these are
+the signals available. Say which ones you used:
+
+| Signal | Where it comes from | How it counts |
+|---|---|---|
+| **Demand breadth** | Count of distinct `<ORG> request` labels across related tickets | The strongest evidence available below the tier order, and the consortium's own logic. Countable — this is what an MLG proposal should be built on. |
+| **Security severity** | `Sec. severity:: critical` / `:: high` | Escalates independently of the tiers. |
+| **Explicit priority** | `P1`, `P2` | Direct, but sparsely applied. Refines within a tier. |
+| **Year tags** | `2025`, `2026` | Planning horizon — often the MLG vote's period. |
+| **Tier of demand** | `wish list` vs `s:: scheduled backlog` | Where it already sits. |
+| **Requester weight** | `OECD platform`, `OECD migration success`, `Eurostat` dependency | Context, not a trump card. |
 
 **Not used — ignore them:** the `gravity::1/2/3` labels and GitLab issue **weight**. Neither is
 part of the process. Don't read, set, or cite them.
 
 **Frameworks as thinking aids, not outputs.** RICE, WSJF, MoSCoW and cost-of-delay are fine for
-*structuring* your reasoning, but do not hand the team a RICE table as if it were the house
-method — it isn't. Translate the conclusion back into the team's own vocabulary: which tier,
-which milestone, which labels, and why, citing demand breadth and policy.
+*structuring* your reasoning, but never let a scoring table override the tier order above, and do
+not hand the team a RICE table as if it were the house method — it isn't. Translate the conclusion
+back into the team's own vocabulary: which tier, which milestone, which labels, and why.
 
 **Always price in the receiving end.** The release policy is explicit that every release costs
 member organisations QA effort. "Ship it sooner as a component release" and "bundle it into the

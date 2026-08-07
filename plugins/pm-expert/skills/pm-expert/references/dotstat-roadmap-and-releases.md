@@ -34,7 +34,33 @@ schedule. The docs say plainly that "the tickets in each milestone can be subjec
 order or delay". Never present milestone contents as a dated promise — present them as the
 current best plan, with the dependency on capacity stated.
 
+### The priority roadmap — `MLG`
+
+**The `MLG`-labelled set *is* the priority roadmap.** These are the priorities **voted by the
+SIS-CC Management Level Group each year, or every two years** — the consortium's committed
+strategic direction, decided above the delivery team.
+
+Consequences:
+
+- When asked "what's on the roadmap?", the `MLG` set is the answer — not the wish list, and not
+  the current milestone.
+- It is **not the team's to re-rank.** Surface tensions between MLG items and delivery reality to
+  the PM team; don't resolve them by reordering.
+- It sits **below Support and blocking bugs** in the SDLC order of precedence ([[pm-craft]] §3).
+  Roadmap work yielding to support load or a blocking production bug is the process working as
+  designed.
+- Because the vote is annual or biennial, **getting something onto the roadmap is a periodic
+  opportunity, not a continuous one.** Demand-breadth evidence gathered from the requester labels
+  is what an MLG proposal should be built on — see [[dotstat-label-taxonomy]].
+- The `2025` / `2026` year tags often correspond to the vote's planning period.
+
+```sh
+glab api "groups/sis-cc/issues?labels=MLG&state=opened&per_page=100" 2>/dev/null
+```
+
 ### The three demand tiers
+
+Distinct from the roadmap: these describe how close a ticket is to being delivered.
 
 | Tier | Where | What it means |
 |---|---|---|

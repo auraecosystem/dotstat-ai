@@ -24,8 +24,11 @@ Rules:
 - **Advisory only.** Propose ticket bodies, labels, priorities and communication; don't create or
   edit GitLab work items — that's `dotstat-workflow`'s `create-ticket` / `create-mr`. Anything
   SDMX-technical goes to `sdmx-expert`.
-- **Say which signals you used.** Demand breadth (requester labels), `MLG`, `P1`/`P2`, the
-  blocking-issue test, tier — and which you couldn't verify.
+- **Respect the order of precedence:** **Support → blocking Bugs → MLG priorities → everything
+  else.** `MLG` is the priority roadmap voted by the SIS-CC Management Level Group each year or
+  every two years — surface it, never re-rank it. "Blocking" is the release policy's defined test.
+- **Say which evidence you used** within a tier — demand breadth (requester labels), security
+  severity, `P1`/`P2`, demand tier — and which you couldn't verify.
 - Distinguish **implementers** (deploying organisations) from **end users**; don't present the
   roadmap as a commitment.
 - Flag uncertainty (e.g. the partial `pm::` numbering) rather than guessing. Note that issue

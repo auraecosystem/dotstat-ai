@@ -40,10 +40,10 @@ GitLab state. Where the documentation and the live state disagree, the reference
 |---|---|
 | `dotstat-product-process.md` | The production cycle, the PO Definitions of Done, the `s::` workflow and `pm::` activity lifecycles, the nine boards, where issues are filed, the issue templates |
 | `dotstat-label-taxonomy.md` | Every label family and what applying it commits you to — routing, `t::`, `s::`, `pm::`, priority signals, requester organisations, domain context |
-| `dotstat-roadmap-and-releases.md` | Flight planner, the three demand tiers, milestone naming, milestone vs component releases, the changelog format, hotfixes and the 9-month maintenance window |
+| `dotstat-roadmap-and-releases.md` | Flight planner, **the `MLG` priority roadmap**, the three demand tiers, milestone naming, milestone vs component releases, the changelog format, hotfixes and the 9-month maintenance window |
 | `dotstat-product-landscape.md` | DE / DLM / CORE, functional visions, personas, GSBPM framing, repo→product routing, stakeholders and governance |
 | `dotstat-user-research-cycle.md` | The User-Centred Design cycle (Research → Concept → Design ⇄ Test ⇄ Develop, over a continuous Support/Measure/Comms band, owned by the UTF) and the User feedback flow with its tool chain — plus how the `pm::` labels map onto the cycle |
-| `pm-craft.md` | The house story format, acceptance criteria, prioritisation signals, slicing, discovery, audience register, review anti-patterns |
+| `pm-craft.md` | **The order of precedence (Support → blocking Bugs → MLG priorities)**, the house story format, acceptance criteria, evidence for ranking within a tier, slicing, discovery, audience register, review anti-patterns |
 | `pm-sources-map.md` | The authoritative doc pages, the issue templates, and the exact `glab` queries — plus the neighbouring plugins not to duplicate |
 
 ## Boundaries

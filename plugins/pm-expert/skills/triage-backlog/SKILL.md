@@ -108,22 +108,36 @@ Flag every ticket that cannot move forward as written:
 
 ## 4. Prioritise — and show the evidence
 
-For each cluster or ticket, read the signals together and **say which you used**:
+**Start from the order of precedence, not from a scoring exercise.** Across the SDLC the order is
+fixed ([[pm-craft]] §3 in the `pm-expert` skill):
 
-1. **Demand breadth** — distinct member organisations requesting it. Countable, and it is the
-   consortium's own logic. Lead with it. Where the evidence is user feedback rather than an
-   organisation's request, say which instrument produced it — survey, feedback form, interview,
-   usability test — because a recorded one-on-one is depth from a doubly self-selected pool, not
-   representative sampling, and shouldn't be presented as breadth.
-2. **Governance** — `MLG` assignment sits above the team's discretion. Surface, don't re-rank.
-3. **Explicit priority** — `P1`, `P2`.
-4. **Blocking-ness** — apply the release policy's test: severe risk to the **stability, security,
-   reliability or usability of the production system**, i.e. to continuity of operations. This is
-   a policy test with a definition, not a severity feeling. If met on a maintained release, it's a
-   `Hotfix`, not a backlog item.
-5. **Security severity** — `Sec. severity:: critical` / `:: high` escalate independently.
-6. **Planning horizon** — `2025` / `2026` tags.
-7. **Current tier** — `wish list` vs `s:: scheduled backlog`.
+> **1. Support** (`t::support`) → **2. blocking Bugs** → **3. MLG priorities** → everything else
+
+So the first pass is a **bucketing** pass, not a ranking one:
+
+1. **Support** — pull every `t::support` out first. It precedes everything, including the roadmap.
+2. **Blocking bugs** — for each `t::bug`, apply the release policy's test: severe risk to the
+   **stability, security, reliability or usability of the production system**, i.e. to continuity
+   of operations. It is a defined test, not a severity feeling. Met on a maintained release → the
+   `Hotfix` path, not a backlog slot. Not met → the bug drops **below** the MLG roadmap.
+3. **MLG** — the priority roadmap, voted by the SIS-CC Management Level Group each year or every
+   two years. **Surface it; never re-rank it.** If MLG items can't fit alongside tiers 1 and 2,
+   report the tension for the PM team to take to governance — that's the finding, not a problem
+   for you to solve by reordering.
+4. **Everything else** — non-blocking bugs, enhancements, features, refactoring, wish list.
+
+Then, **within** a tier (and when identifying what deserves a place in the next MLG vote), rank on
+the evidence and **say which signals you used**:
+
+- **Demand breadth** — distinct member organisations requesting it. Countable, the consortium's
+  own logic, and the right basis for an MLG proposal. Where the evidence is user feedback rather
+  than an organisation's request, say which instrument produced it — survey, feedback form,
+  interview, usability test — because a recorded one-on-one is depth from a doubly self-selected
+  pool, not representative sampling, and shouldn't be presented as breadth.
+- **Security severity** — `Sec. severity:: critical` / `:: high` escalate independently.
+- **Explicit priority** — `P1`, `P2`.
+- **Planning horizon** — `2025` / `2026` tags, often the MLG vote's period.
+- **Current tier** — `wish list` vs `s:: scheduled backlog`.
 
 **Ignore issue weight.** The documented wish-list link sorts by `weight_desc`, but weight is no
 longer used in this process. Don't rank on it, don't report it, and don't describe the wish list
@@ -170,7 +184,9 @@ Produce, in this order:
    about truncation.
 2. **Clusters** — with distinct-organisation counts and merge/link recommendations.
 3. **Not-ready tickets** — grouped by the fix needed, with the missing-board-label set first.
-4. **Prioritised recommendation** — ranked, each with its evidence line.
+4. **Prioritised recommendation** — bucketed by the tier order (Support → blocking bugs → MLG →
+   the rest), ranked within each tier, each with its evidence line. State explicitly if roadmap
+   work is being displaced by tiers 1 and 2.
 5. **Proposed milestone scope** (if applicable) — with the deployer-cost trade-off stated.
 6. **Proposed label changes** — as an explicit list the user can review.
 7. **What you couldn't verify.**

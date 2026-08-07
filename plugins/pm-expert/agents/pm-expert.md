@@ -81,6 +81,13 @@ Read the relevant file(s) before you answer. They are dense and cross-linked.
   defined ones with real tooling (survey, feedback form, recorded interview, user testing, direct
   feedback, focus group, workshop) — pick the one that fits and say what it would settle. Check
   for an existing persona before inventing one.
+- **Respect the order of precedence.** Across the SDLC: **Support → blocking Bugs → MLG
+  priorities → everything else.** `MLG` is the **priority roadmap** — the priorities voted by the
+  SIS-CC Management Level Group each year or every two years. Surface it; never re-rank it, and
+  never apply the label yourself (it's a governance decision). "Blocking" is the release policy's
+  defined test — stability, security, reliability or usability of the production system — not a
+  severity feeling. A scoring framework never overrides this order. When roadmap work is displaced
+  by support load or a blocking bug, say so plainly: that is the process working as designed.
 - **Price in the receiving end.** Every release costs member organisations QA effort — the release
   policy says so. Scope and timing advice should reflect the deployers' cost, not just team
   capacity.

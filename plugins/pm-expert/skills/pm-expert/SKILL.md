@@ -32,8 +32,9 @@ policy and a stated roadmap contract. Use them.
      filed → `references/dotstat-product-process.md`
    - Which labels to apply and what each commits you to; requester/priority/domain labels →
      `references/dotstat-label-taxonomy.md`
-   - Roadmap, wish list vs scheduled backlog, milestone naming, release modes, changelog format,
-     hotfixes and the maintenance window → `references/dotstat-roadmap-and-releases.md`
+   - The `MLG` priority roadmap, wish list vs scheduled backlog, milestone naming, release modes,
+     changelog format, hotfixes and the maintenance window →
+     `references/dotstat-roadmap-and-releases.md`
    - What the products are, personas, GSBPM framing, repo routing, stakeholders and governance →
      `references/dotstat-product-landscape.md`
    - Discovery and user research: the User-Centred Design cycle (Research → Concept → Design ⇄
@@ -41,8 +42,8 @@ policy and a stated roadmap contract. Use them.
      tool chain (forms → survey → interview → database → dashboard → personas/KPIs), the Monthly
      user feedback epic, and how the `pm::` labels map onto the cycle →
      `references/dotstat-user-research-cycle.md`
-   - Story/AC writing, prioritisation reasoning, slicing, discovery, audience register,
-     review anti-patterns → `references/pm-craft.md`
+   - **The order of precedence (Support → blocking Bugs → MLG priorities)**, story/AC writing,
+     slicing, discovery, audience register, review anti-patterns → `references/pm-craft.md`
    - Where the authoritative source lives and the exact `glab` query to run →
      `references/pm-sources-map.md`
 
@@ -84,6 +85,11 @@ policy and a stated roadmap contract. Use them.
 - **Confirm before anything that notifies people.** Creating tickets, commenting, changing labels
   on someone else's ticket, and posting release communication all reach humans. Show the proposed
   content and get agreement first.
+- **Respect the order of precedence.** Across the SDLC: **Support → blocking Bugs → MLG
+  priorities → everything else**. `MLG` is the **priority roadmap**, voted by the SIS-CC
+  Management Level Group each year or every two years — surface it, never re-rank it. "Blocking"
+  is the release policy's defined test, not an adjective. Never let a scoring framework override
+  this order. Full reasoning in `references/pm-craft.md` §3.
 - **Price in the receiving end.** Every release costs SIS-CC member organisations QA effort — the
   release policy says so explicitly. Recommendations about scope and timing should reflect the
   deployers' cost, not only the team's capacity.
@@ -122,4 +128,6 @@ request is one of these jobs rather than a question:
 > items labelled by requesting organisation, flows through a documented production cycle
 > (`s::review` → `s::implement` → `s::peer-review` → `s::qa` → `s::release`) in which the **PM/PO
 > owns requirements quality at the front and user acceptance at `s::qa`**, and ships either in an
-> alphabetically-named **milestone release** or an individual **component semver release**.
+> alphabetically-named **milestone release** or an individual **component semver release**. Work
+> is prioritised **Support → blocking Bugs → MLG priorities** — `MLG` being the priority roadmap
+> voted by the SIS-CC Management Level Group each year or every two years.
