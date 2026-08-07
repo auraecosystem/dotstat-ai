@@ -129,8 +129,8 @@ For each cluster or ticket, read the signals together and **say which you used**
 longer used in this process. Don't rank on it, don't report it, and don't describe the wish list
 as weight-ordered — rank on the signals above.
 
-⚠️ **`gravity::1/2/3`** is an undocumented scale — don't infer its direction. Report the value and
-flag it.
+**Ignore `gravity::1/2/3` too.** Like weight, it is not used in this process — don't rank on it,
+don't report it, don't set it.
 
 Frameworks (RICE, WSJF, cost of delay) are fine for structuring your own reasoning. Translate the
 result into the team's vocabulary — tier, milestone, labels — rather than presenting a scoring

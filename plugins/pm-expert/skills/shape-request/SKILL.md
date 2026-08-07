@@ -163,8 +163,7 @@ Read the signals (`dotstat-label-taxonomy.md`), and say which ones you used:
 - Security severity (`Sec. severity:: critical` / `:: high`)?
 - Which tier: `wish list` (unscheduled demand) or `s:: scheduled backlog` (committed near term)?
 
-⚠️ Don't apply `gravity::1/2/3` unless you've confirmed which direction the scale runs — it is
-undocumented.
+Don't apply `gravity::1/2/3` or set an issue weight — neither is used in this process.
 
 ---
 

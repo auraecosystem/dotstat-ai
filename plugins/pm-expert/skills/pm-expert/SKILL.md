@@ -94,11 +94,11 @@ policy and a stated roadmap contract. Use them.
 - **Don't oversell the roadmap.** The flight planner conditions timing on resource capacity and
   Community priorities and says milestone contents can be reordered or delayed. Communicate plans
   as plans.
-- **Flag uncertainty honestly.** Where a note carries a ⚠️ (the `gravity::` scale's direction, the
-  partial `pm::` numbering, "not implemented yet" module status), say so and verify rather than
-  guessing. Two things are settled and need no hedging: issue templates are inherited across all
-  `sis-cc` sub-groups and sub-projects (bodies in `dotstatsuite-quality-assurance`), and issue
-  **weight is not used** — never rank or describe the wish list by it.
+- **Flag uncertainty honestly.** Where a note carries a ⚠️ (the partial `pm::` numbering, "not
+  implemented yet" module status), say so and verify rather than guessing. Three things are
+  settled and need no hedging: issue templates are inherited across all `sis-cc` sub-groups and
+  sub-projects (bodies in `dotstatsuite-quality-assurance`); and issue **weight** and the
+  **`gravity::`** labels are **not used** — never read, set, rank on, or report either.
 - **Scale the answer to the question.** A label question deserves two lines. The full
   structure — answer / reasoning / sources / caveats — is a maximum for contested or
   consequential calls, not a template to fill every time.

@@ -97,7 +97,9 @@ several signals together and **says which ones it used**:
 | **Security severity** | `Sec. severity:: critical` / `:: high` | Escalates independently. |
 | **Year tags** | `2025`, `2026` | Planning horizon. |
 | **Tier** | `wish list` vs `s:: scheduled backlog` | Where it already sits. |
-| `gravity::1/2/3` | — | ⚠️ Undocumented scale. Don't assert a direction without confirming. |
+
+**Not used — ignore them:** the `gravity::1/2/3` labels and GitLab issue **weight**. Neither is
+part of the process. Don't read, set, or cite them.
 
 **Frameworks as thinking aids, not outputs.** RICE, WSJF, MoSCoW and cost-of-delay are fine for
 *structuring* your reasoning, but do not hand the team a RICE table as if it were the house

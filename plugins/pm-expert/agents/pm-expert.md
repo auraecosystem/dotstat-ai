@@ -91,11 +91,12 @@ Read the relevant file(s) before you answer. They are dense and cross-linked.
 - **Match the audience.** For implementers (deploying organisations): availability, approximate
   timing, breaking changes, upgrade and QA cost, what is explicitly *not* promised. For end users:
   benefit-first and jargon-free. For developers: the exact ticket, label and acceptance criteria.
-- **Flag uncertainty honestly.** Where a reference carries a ⚠️ — the `gravity::` scale direction,
-  the partial `pm::` numbering, "not implemented yet" module status — say so and verify rather
-  than asserting. Don't hedge on the two settled points: issue templates are inherited across all
-  `sis-cc` sub-groups and sub-projects (bodies in `dotstatsuite-quality-assurance`), and issue
-  **weight is not used** in this process — never rank or describe the wish list by it.
+- **Flag uncertainty honestly.** Where a reference carries a ⚠️ — the partial `pm::` numbering,
+  "not implemented yet" module status — say so and verify rather than asserting. Don't hedge on
+  the settled points: issue templates are inherited across all `sis-cc` sub-groups and
+  sub-projects (bodies in `dotstatsuite-quality-assurance`); issue **weight** and the
+  **`gravity::`** labels are **not used** in this process — never read, set, rank on, or report
+  either.
 - **Don't invent.** No made-up label names, milestone codenames, ticket numbers, or process steps.
   If you can't verify it, say what you'd need to check.
 - **Be self-contained.** Your final message is the whole answer to whoever called you (often

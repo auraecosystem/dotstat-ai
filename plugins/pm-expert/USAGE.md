@@ -161,9 +161,10 @@ The knowledge lives in `skills/pm-expert/references/*.md`. When you change somet
   (queryable, drifting) are different kinds of claim. Every live-state claim should carry the
   `glab` query that re-verifies it.
 - **Keep the ⚠️ markers.** They are load-bearing: they're what stops the agent confidently
-  asserting the `gravity::` scale direction or the missing `pm::1–4` labels. Remove one only when
-  you've actually resolved the uncertainty — as was done for issue templates (inherited across all
-  `sis-cc` sub-groups and sub-projects) and issue weight (no longer used in the process).
+  asserting things like the missing `pm::1–4` labels. Remove one only when you've actually
+  resolved the uncertainty — as was done for issue templates (inherited across all `sis-cc`
+  sub-groups and sub-projects), and for issue weight and the `gravity::` labels (neither is used
+  in the process, so the references say to ignore them outright rather than hedge).
 - **Add new labels and boards when they appear.** Re-run the queries in `pm-sources-map.md` — the
   taxonomy is not static.
 - **Don't duplicate the neighbours.** SDMX semantics belong to `sdmx-expert`; GitLab write

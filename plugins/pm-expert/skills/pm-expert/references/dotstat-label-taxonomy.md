@@ -25,8 +25,8 @@ Every ticket needs, at minimum:
 3. **An `s::` status** — where it is in the production cycle.
 4. **`product-management`** if the PM team owns it (the templates add this automatically).
 
-Everything else is additive context. Scoped families (`t::`, `s::`, `pm::`, `gravity::`,
-`SemVer::`, `Sec. severity::`) allow **one value each** — GitLab enforces this.
+Everything else is additive context. Scoped families (`t::`, `s::`, `pm::`, `SemVer::`,
+`Sec. severity::`) allow **one value each** — GitLab enforces this.
 
 ---
 
@@ -106,7 +106,6 @@ labels, and a PM recommendation should read the whole set rather than one:
 |---|---|---|
 | `P1` | "Priority 1" | Explicit top priority |
 | `P2` | "Priority 2" | Explicit second tier |
-| `gravity::1` / `::2` / `::3` | *(no description in GitLab)* | ⚠️ Undocumented scale. Do **not** assert a direction (whether 1 is most or least severe) without checking with the PM team or inferring from a sample of tickets. Flag it as unverified. |
 | `MLG` | "Prioritisation assignment for the SIS-CC Management Level Group (MLG)" | Governance-level prioritisation — above the team's discretion |
 | `wish list` | "Wish list of feature requests and enhancements" | The unscheduled demand pool |
 | `s:: scheduled backlog` | "represents short-term release strategy" | Committed to the near-term plan |
@@ -115,6 +114,11 @@ labels, and a PM recommendation should read the whole set rather than one:
 | `Hotfix` | "fixing a critical bug in production (master branch)" | Bypasses the normal cadence |
 | `Sec. severity:: critical` / `:: high` | "Security severity: critical / high" | Note the space after `::` |
 | `security` | "Dotstat security related issues" | |
+
+**Two label families are not used and must be ignored:** `gravity::1` / `::2` / `::3`, and GitLab
+issue **weight**. Don't read them, don't set them, and don't include them in a prioritisation
+argument — see [[dotstat-roadmap-and-releases]] on the leftover `weight_desc` sort in the
+documented wish-list URL.
 
 **The strongest real prioritisation signal is demand breadth** — how many member organisations
 have asked for the same thing. See the requester labels below.

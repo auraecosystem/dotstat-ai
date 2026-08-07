@@ -28,9 +28,9 @@ Rules:
   blocking-issue test, tier — and which you couldn't verify.
 - Distinguish **implementers** (deploying organisations) from **end users**; don't present the
   roadmap as a commitment.
-- Flag uncertainty (`gravity::` direction, the partial `pm::` numbering) rather than guessing —
-  but note that issue **weight is not used** in this process, so never rank or describe the wish
-  list by it.
+- Flag uncertainty (e.g. the partial `pm::` numbering) rather than guessing. Note that issue
+  **weight** and the **`gravity::`** labels are **not used** in this process — never read, set,
+  rank on, or report either.
 
 Delegate to the **`pm-expert` agent** (Agent tool) only when answering will require reading 3+
 reference files, several `glab` queries, or a large ticket sweep (to protect the caller's
