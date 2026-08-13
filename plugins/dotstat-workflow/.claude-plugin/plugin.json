@@ -1,7 +1,7 @@
 {
   "name": "dotstat-workflow",
-  "version": "0.12.0",
-  "description": "Cross-repo dev/release workflow skills for the .Stat Suite: backend-dev-workflow (take a backend ticket end-to-end via the leaf skills), create-mr (ticket-driven merge requests), create-ticket (convention-following GitLab issues/work items), backend-release (full backend release run), k6-performance-tests (local k6 performance runs against a demo stack), benchmark-writers (BenchmarkDotNet before/after comparisons for dotstatsuite-core-getdata's CSV/JSON writers), backend-local-test (spin up the demo backend and verify a specific getData/transfer/auth behaviour against a real stack with one small fixture), and extend-postman-tests (draft or extend Postman API test coverage as reviewable merge requests on the committed suite).",
+  "version": "0.13.0",
+  "description": "Cross-repo dev/release workflow skills for the .Stat Suite: backend-dev-workflow (take a backend ticket end-to-end via the leaf skills), create-mr (ticket-driven merge requests), create-ticket (convention-following GitLab issues/work items), backend-release (full backend release run), k6-performance-tests (local k6 performance runs against a demo stack), benchmark-writers (BenchmarkDotNet before/after comparisons for dotstatsuite-core-getdata's CSV/JSON writers), backend-local-test (spin up the demo backend and verify a specific getData/transfer/auth behaviour against a real stack with one small fixture), and extend-postman-tests (draft or extend Postman API test coverage as reviewable merge requests on the committed suite). Also ships the draft-first GitLab write gate: a PreToolUse hook that forces per-post confirmation of externally visible GitLab writes (glab mr/issue/release mutations, glab api POST/PUT/PATCH/DELETE).",
   "author": {
     "name": "Balazs Szilagyi",
     "email": "szilagyi.balazs82@gmail.com"
