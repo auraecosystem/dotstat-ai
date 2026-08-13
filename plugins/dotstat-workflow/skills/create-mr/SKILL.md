@@ -100,10 +100,20 @@ git switch -c {ticketID}_{short_description_with_underscores} origin/<target>
 
 ```sh
 git push -u origin <branch>
-glab mr create --draft --title "<title>" --description "<summary + ticket link>" \
-  --target-branch <target> --yes
+glab mr create --draft --remove-source-branch --title "<title>" \
+  --description "<summary + ticket link>" --target-branch <target> --yes
 ```
 
+- **Always request source-branch deletion** (`--remove-source-branch`), so the MR
+  is created with "Delete source branch" ticked and the branch is removed
+  automatically once the MR merges. This is a request recorded on the MR, not an
+  immediate action: whoever merges can still untick it, and GitLab never deletes a
+  protected branch this way. Passing the flag explicitly (rather than omitting it
+  and inheriting each project's default) makes the behaviour identical in every
+  repo. If a branch must genuinely survive the merge, pass
+  `--remove-source-branch=false` **and say why in the MR description** — note that
+  after a squash merge the pre-squash commits are unreachable once the branch is
+  gone, which matters only if a subset is to be cherry-picked later.
 - **Always open the MR as a draft.** The developer reviews the AI-produced diff in
   the GitLab MR UI (with the pipeline result), leaves inline comments for anything
   to fix (fix and push to the same branch), and **removes the Draft marker as their
