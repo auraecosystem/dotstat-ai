@@ -14,12 +14,15 @@ single backend change. It loads **one small fixture**, not a whole suite.
 - **This skill** = spin up + one small fixture + assert a specific behaviour + optional
   before/after image swap. Fast, surgical, `curl`-based.
 - **NOT this skill:**
-  - Full **Postman** regression suite (run via the **Postman CLI**, not newman) → a
-    separate, heavier tool (broad pre-merge/release coverage). It depends on the Postman
-    migration into the QA repo (QA#144), which brings the 6 collections + environment
-    in-repo under `FunctionalTests/postman/` as Collection v3 (YAML) and moves CI from
-    newman to the Postman CLI. Build/run that suite there when the collections land,
-    reusing this skill's stack-lifecycle core.
+  - Full **Postman** regression suite → broad pre-merge/release coverage, now
+    **committed in the QA repo** under `FunctionalTests/postman/` (7 collections +
+    environments, Collection v3 YAML — QA#144 is merged; that folder's `README.md`
+    is the canonical guide). Run it with the **Postman CLI** against this skill's
+    compose stack: `postman collection run "collections/<name>" -e
+    "environments/docker-compose.environment.yaml"` per collection. A dedicated
+    suite-runner skill (subset selection, before/after image swaps, known-quirk
+    ledger) is still future work; **authoring** new coverage is the
+    `extend-postman-tests` skill.
   - **k6 performance** runs → use the `k6-performance-tests` skill.
 - If the user only wants a quick check and already has a stack running, skip the bring-up
   and jump to the token + query steps.
