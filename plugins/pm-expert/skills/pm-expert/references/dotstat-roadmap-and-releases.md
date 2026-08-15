@@ -94,6 +94,15 @@ Milestones are created ahead of naming: the *next* one often exists as a bare le
 until a codename is chosen. Some historical ones carry a `_to_be_moved` suffix — housekeeping
 artefacts, not real releases.
 
+⚠️ **One milestone yields several releases.** Because the team works in continuous delivery,
+components ship as they become ready, so the same codename can be released — and announced —
+more than once. `kiwi` shipped in July 2026 ("all services except the sdmxri-nsi-ws") and again in
+August 2026 ("all Core services, including the sdmxri-nsi-ws"); both changelog entries read "New
+**major "kiwi"** release". Never treat a codename as a single dated event, and never describe a
+delivery as completing a milestone unless the team says so. Meanwhile the **previous** milestone
+can still receive **patch releases** (e.g. `jackfruit` in August 2026), so two milestones are
+commonly live at once.
+
 **Do not guess the next codename.** Read the live milestone list; the letter tells you the slot,
 the codename is a human choice.
 

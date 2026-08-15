@@ -34,6 +34,7 @@ format, the maintenance window) and `references/pm-craft.md` §6 (audience regis
 | **Milestone release or component release?** | Two different things. A milestone bundles everything into one alphabetically-named tag deployed as a synchronised package; a component release ships one service under semver, deployable independently between milestones. |
 | **Which stack?** | JavaScript (DE, Data Viewer, DLM, search, share, urlShortener, config, proxy) and .Net (CORE: SDMX/NSI, transfer, auth-management) release **separately**. Keep them as separate sections — a newsletter may cover several, but never merge two releases into one narrative. |
 | **One release or several?** | A newsletter edition covers **one release or groups several** (the July 2026 edition carried JavaScript `gravity`, .NET `kiwi` **and** two DLM Excel Add-in versions). Ask which. |
+| **Has this codename been announced before?** | Under continuous delivery **one milestone yields several releases**, so the same codename can headline more than one edition. Check the previous editions and the changelog before writing the intro — see §6b. |
 | **Shipped or planned?** | Shipped = state it. Planned = the flight planner's rules apply; see §5. |
 
 ---
@@ -238,11 +239,50 @@ Model it on the real thing:
   link wasn't gathered.
 - Bug fixes are listed plainly, in the user's words, no ticket numbers.
 
+### 6b. The same codename announced more than once
+
+**A milestone is not one release.** The team works in **continuous delivery**: components ship as
+they become ready, so a single milestone codename can headline several editions over months. Real
+example — `kiwi` was announced in July 2026 ("a new version of all services except the
+sdmxri-nsi-ws") and again in August 2026 ("a new version of all Core services, including the
+sdmxri-nsi-ws"). Both are legitimately "a new major kiwi release".
+
+This is the easiest way to write something misleading, in two opposite directions:
+
+- **Don't imply completion.** "Kiwi is now complete", "the final piece", "the Kiwi upgrade is
+  done" — unless the team has actually said so. Under continuous delivery there may well be
+  another delivery under the same milestone, and deployers who read "complete" will plan around a
+  finish line that doesn't exist.
+- **Don't imply repetition either.** Readers who acted on the earlier edition need to know
+  immediately what is *new this time*, or they will assume they already have it and skip the
+  upgrade — including its mandatory steps.
+
+So, when a codename returns:
+
+1. **Say what is new in this delivery**, explicitly and early — name the components that were not
+   in the previous one.
+2. **Frame it as "a new major \<codename\> release"**, not as the completion of anything.
+3. **State the delivery model once**, so the repetition reads as intentional. Something like: *"In
+   line with our continuous delivery approach, Core services are released as they become ready
+   rather than waiting for a single cut-off — so this may not be the last delivery under the
+   \<codename\> milestone."*
+4. **Do not promise the next one.** "May" and "expected", never a date or a commitment — the
+   flight planner's roadmap contract applies to newsletters too (§5).
+
+The same logic applies to a **patch release on an older milestone** shipping alongside a newer
+one. Backported fixes will appear in **both** changelog entries, so an edition covering both must
+say who each section is for — otherwise the duplication reads as an error. Lead the older
+milestone's section with its audience: *"Staying on \<older codename\>? These fixes are available
+to you without upgrading."*
+
 ### Drafting an edition
 
 1. Confirm which releases the edition covers, and their exact codenames/versions from the live
-   milestone list (§1) — never invent a codename.
-2. Pull each release's tickets (§1), paginated.
+   milestone list (§1) — never invent a codename. Check whether any codename has headlined a
+   previous edition (§6b).
+2. Pull each release's tickets (§1), paginated. **Diff the sections against each other** — when an
+   edition covers a new release and a patch on an older milestone, backported items appear in
+   both, and each section must say who it is for.
 3. Sort each release's items into: headline features (get a themed sub-section), additional
    highlights (one bullet), bug fixes (one line), and *not newsworthy* (changelog only).
 4. Write a "what this means for users" line for every headline and highlight item.
