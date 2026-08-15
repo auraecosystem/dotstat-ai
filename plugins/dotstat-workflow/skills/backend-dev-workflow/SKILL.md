@@ -1,6 +1,6 @@
 ---
 name: backend-dev-workflow
-description: Take a .Stat Suite backend (.NET/SQL) ticket end-to-end, from a GitLab ticket URL through implementation, unit tests, local verification, and merge request — a thin orchestrator that walks the documented technical (Dev) Definition of Done and dispatches to the focused leaf skills (backend-local-test, create-mr, benchmark-writers, and the future Postman-CLI suite runner) rather than re-implementing them. Use when asked to implement/work a backend ticket end-to-end, or to drive a getData/transfer/auth-management/data-access change from ticket to MR. NOT for JavaScript/front-end work, and NOT a replacement for the leaf skills — it sequences them. Input is just a GitLab ticket URL (like create-mr).
+description: Take a .Stat Suite backend (.NET/SQL) ticket end-to-end, from a GitLab ticket URL through implementation, unit tests, local verification, and merge request — a thin orchestrator that walks the documented technical (Dev) Definition of Done and dispatches to the focused leaf skills (backend-local-test, create-mr, benchmark-writers, extend-postman-tests, and the committed Postman suite for broad regression) rather than re-implementing them. Use when asked to implement/work a backend ticket end-to-end, or to drive a getData/transfer/auth-management/data-access change from ticket to MR. NOT for JavaScript/front-end work, and NOT a replacement for the leaf skills — it sequences them. Input is just a GitLab ticket URL (like create-mr).
 ---
 
 # Backend dev workflow (.NET/SQL, ticket → MR)
@@ -50,9 +50,12 @@ Verify behaviour against a real stack, not just unit tests. Offer, and let the u
 - **`backend-local-test`** — targeted: spin up the demo backend, load one small fixture,
   set up exactly the state this change needs, drive the getData/transfer/auth request, and
   (for a fix/regression) do a before/after image swap. Right for most single-feature changes.
-- **Full Postman-CLI suite runner** — broad regression across the API surface. Right for
-  higher-risk or wide-blast-radius changes. (Depends on the Postman-under-Git migration,
-  QA#144; use once available.)
+- **Full Postman suite** — broad regression across the API surface. Right for
+  higher-risk or wide-blast-radius changes. The suite is committed in the QA repo
+  (`FunctionalTests/postman/`, see its `README.md`); run each collection with the
+  Postman CLI against the compose demo. (A dedicated runner skill with subset
+  selection and before/after swaps is still future work.) When the change alters
+  API behaviour, also consider a **coverage MR** via `extend-postman-tests`.
 - **Both** — for risky changes: targeted proof + suite regression.
 - **`benchmark-writers`** — additionally, for performance-sensitive getData CSV/JSON writer
   changes (before/after Mean/Allocated).
@@ -93,8 +96,9 @@ anything skipped.
 ## Related skills
 
 `create-ticket` (open the ticket) · `backend-local-test` (targeted local verification) ·
-`benchmark-writers` + `k6-performance-tests` (perf, targeted/broad) · `create-mr` (land the change) ·
-`backend-release` (ship it, later) · future Postman-CLI suite runner (broad regression).
+`benchmark-writers` + `k6-performance-tests` (perf, targeted/broad) · `extend-postman-tests`
+(coverage MRs on the committed Postman suite) · `create-mr` (land the change) ·
+`backend-release` (ship it, later) · committed Postman suite via the Postman CLI (broad regression).
 
 ## Availability
 
