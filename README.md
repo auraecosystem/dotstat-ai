@@ -14,7 +14,7 @@ marketplace, `dotstat-ai` (`.claude-plugin/marketplace.json`), with two plugins:
 | Plugin | What it gives you | Docs |
 |---|---|---|
 | **`sdmx-expert`** | An SDMX / .Stat domain expert: an agent, a skill, and the `/sdmx-expert:ask-sdmx` command, grounded in the SDMX standard and the .Stat (DotStat) implementation. | [`plugins/sdmx-expert/README.md`](plugins/sdmx-expert/README.md) · [USAGE](plugins/sdmx-expert/USAGE.md) |
-| **`dotstat-workflow`** | Cross-repo dev/release workflow skills: **`backend-dev-workflow`** (take a backend ticket end-to-end, dispatching to the leaf skills below), **`create-ticket`** (convention-following GitLab issues / work items), **`create-mr`** (ticket-driven merge requests), **`backend-local-test`** (spin up the demo backend and verify a getData / transfer / auth behaviour against a real stack with one small fixture), **`backend-release`** (a full backend release run), **`benchmark-writers`** (BenchmarkDotNet before/after comparisons for `dotstatsuite-core-getdata`'s CSV/JSON writers), and **`k6-performance-tests`** (local k6 performance runs against a demo stack). | skill files under [`plugins/dotstat-workflow/`](plugins/dotstat-workflow/) |
+| **`dotstat-workflow`** | Cross-repo dev/release workflow skills: **`backend-dev-workflow`** (take a backend ticket end-to-end, dispatching to the leaf skills below), **`create-ticket`** (convention-following GitLab issues / work items), **`create-mr`** (ticket-driven merge requests), **`backend-local-test`** (spin up the demo backend and verify a getData / transfer / auth behaviour against a real stack with one small fixture), **`extend-postman-tests`** (draft or extend Postman API test coverage as reviewable merge requests on the committed suite), **`backend-release`** (a full backend release run), **`benchmark-writers`** (BenchmarkDotNet before/after comparisons for `dotstatsuite-core-getdata`'s CSV/JSON writers), and **`k6-performance-tests`** (local k6 performance runs against a demo stack). Plus the **draft-first GitLab write gate** — a `PreToolUse` hook that forces per-post confirmation before any externally visible GitLab write (see [The GitLab write gate](#the-gitlab-write-gate-hook)). | skill files under [`plugins/dotstat-workflow/`](plugins/dotstat-workflow/) |
 
 ## Why a dedicated repo
 
@@ -80,10 +80,46 @@ plugins/
     skills/create-ticket/           #   convention-following GitLab issues / work items
     skills/create-mr/               #   ticket-driven merge requests
     skills/backend-local-test/      #   verify a getData/transfer/auth behaviour on a live demo stack
+    skills/extend-postman-tests/    #   draft or extend Postman API test coverage on the committed suite
     skills/backend-release/         #   full backend release run
     skills/benchmark-writers/       #   BenchmarkDotNet before/after writer comparisons
     skills/k6-performance-tests/    #   local k6 performance runs against a demo stack
+    hooks/hooks.json                #   draft-first GitLab write gate (PreToolUse hook)
+    hooks/scripts/gitlab-write-gate.py
 ```
+
+## The GitLab write gate (hook)
+
+`dotstat-workflow` ships a `PreToolUse` hook that enforces the team's
+**Draft-First External Communication** rule (in `dotstatsuite-quality-assurance`
+`ai/stat-suite-common.md`): an AI session must show the exact text of any
+externally visible GitLab post in chat and get explicit approval before
+posting — and approval is per post, never session-wide.
+
+How it works:
+
+- Every Bash command is scanned. Writes to GitLab — mutating
+  `glab mr|issue|incident|release` subcommands (create/note/comment/edit/
+  update/merge/close/…) and `glab api` calls with `POST`/`PUT`/`PATCH`/`DELETE`
+  or body/field flags (`-f`/`-F`/`--field`/`--raw-field`/`--input`) — get a
+  **permission prompt**, even when `glab` is broadly allowlisted: a hook `ask`
+  decision takes precedence over `allow` rules. Read-only calls (`view`,
+  `list`, `diff`, `glab api` GETs) pass silently.
+- **To approve a post:** read the draft the AI showed in chat, then accept the
+  permission prompt for that one command. If no draft was shown, or the
+  command's text differs from the approved draft, deny the prompt and ask for
+  the draft first.
+- In `dontAsk` / `bypassPermissions` modes no prompt can be shown (`ask` would
+  degrade to allow), so the gate **denies** the call there instead: posting
+  always requires an interactive approval.
+- Scope: the gate matches `glab` only — it is a backstop for the guidance
+  rule, not a general egress firewall. Over-matching is accepted by design (a
+  rare extra prompt, e.g. on a commit message that quotes `glab mr create`,
+  is harmless; a silent post is not).
+
+The hook applies automatically with the installed plugin — updates reach users
+through the normal version bump + marketplace update, and take effect at next
+startup (or `/reload-plugins`).
 
 ## Versioning and updates (read before changing a plugin)
 
