@@ -14,7 +14,7 @@ marketplace, `dotstat-ai` (`.claude-plugin/marketplace.json`), with two plugins:
 | Plugin | What it gives you | Docs |
 |---|---|---|
 | **`sdmx-expert`** | An SDMX / .Stat domain expert: an agent, a skill, and the `/sdmx-expert:ask-sdmx` command, grounded in the SDMX standard and the .Stat (DotStat) implementation. | [`plugins/sdmx-expert/README.md`](plugins/sdmx-expert/README.md) · [USAGE](plugins/sdmx-expert/USAGE.md) |
-| **`dotstat-workflow`** | Cross-repo dev/release workflow skills: **`backend-dev-workflow`** (take a backend ticket end-to-end, dispatching to the leaf skills below), **`create-ticket`** (convention-following GitLab issues / work items), **`create-mr`** (ticket-driven merge requests), **`backend-local-test`** (spin up the demo backend and verify a getData / transfer / auth behaviour against a real stack with one small fixture), **`backend-release`** (a full backend release run), **`benchmark-writers`** (BenchmarkDotNet before/after comparisons for `dotstatsuite-core-getdata`'s CSV/JSON writers), and **`k6-performance-tests`** (local k6 performance runs against a demo stack). Plus the **draft-first GitLab write gate** — a `PreToolUse` hook that forces per-post confirmation before any externally visible GitLab write (see [The GitLab write gate](#the-gitlab-write-gate-hook)). | skill files under [`plugins/dotstat-workflow/`](plugins/dotstat-workflow/) |
+| **`dotstat-workflow`** | Cross-repo dev/release workflow skills: **`backend-dev-workflow`** (take a backend ticket end-to-end, dispatching to the leaf skills below), **`create-ticket`** (convention-following GitLab issues / work items), **`create-mr`** (ticket-driven merge requests), **`backend-local-test`** (spin up the demo backend and verify a getData / transfer / auth behaviour against a real stack with one small fixture), **`extend-postman-tests`** (draft or extend Postman API test coverage as reviewable merge requests on the committed suite), **`backend-release`** (a full backend release run), **`benchmark-writers`** (BenchmarkDotNet before/after comparisons for `dotstatsuite-core-getdata`'s CSV/JSON writers), and **`k6-performance-tests`** (local k6 performance runs against a demo stack). Plus the **draft-first GitLab write gate** — a `PreToolUse` hook that forces per-post confirmation before any externally visible GitLab write (see [The GitLab write gate](#the-gitlab-write-gate-hook)). | skill files under [`plugins/dotstat-workflow/`](plugins/dotstat-workflow/) |
 
 ## Why a dedicated repo
 
@@ -80,6 +80,7 @@ plugins/
     skills/create-ticket/           #   convention-following GitLab issues / work items
     skills/create-mr/               #   ticket-driven merge requests
     skills/backend-local-test/      #   verify a getData/transfer/auth behaviour on a live demo stack
+    skills/extend-postman-tests/    #   draft or extend Postman API test coverage on the committed suite
     skills/backend-release/         #   full backend release run
     skills/benchmark-writers/       #   BenchmarkDotNet before/after writer comparisons
     skills/k6-performance-tests/    #   local k6 performance runs against a demo stack
