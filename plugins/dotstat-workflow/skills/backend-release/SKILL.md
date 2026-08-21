@@ -97,7 +97,8 @@ NuGet dependency chain (producers before consumers):
 ```
 core-common, core-config, core-getdata (SdmxModels)   [independent]
         → core-data-access (Common, Config, SdmxModels)
-                → core-transfer, core-auth-management (DataAccess.NuGet, Test.Shared)
+                → core-transfer (DataAccess.NuGet, Test.Shared)
+        → core-auth-management (Common only)
 ```
 
 `sdmxri-nsi-ws` and `dotstatsuite-docker-compose` are independent of the NuGet
