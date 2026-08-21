@@ -114,16 +114,28 @@ explicitly marking n/a: steps the user takes · inputs they provide · what they
 UI elements · feedback on completion · error scenarios and edge cases · interaction with existing
 functionality · performance considerations · permissions/roles · accessibility requirements.
 
-**Name the persona properly.** For DLM work especially: statistician, statistical assistant, data
-reporter, database manager, data scientist, economist/analyst, methodology adviser, release
-officer. The DLM's central design problem is that these personas have wildly different guidance
-needs — "as a user" makes the requirement ambiguous by construction.
+**Name the persona properly — and use the researched ones where they apply.**
 
-The team maintains **researched personas** (a PDF built from the Power-BI audience profile plus
-interview recordings — see the `pm-expert` skill's `dotstat-user-research-cycle.md`). Use an
-existing persona where one fits. If the request implies a user that no research covers, say so
-explicitly in the ticket — an unresearched persona is a discovery finding, not a detail to
-invent past.
+For **Data Explorer / data-consumer** work, the team has three **researched** personas (work item
+`dotstatsuite-documentation#203`, summarised in the `pm-expert` skill's
+`dotstat-product-landscape.md` §2b). Use them by name:
+
+| Persona | Who | Reach for them when the ticket touches… |
+|---|---|---|
+| **Juliette** | Student — casual user, once every 3 months; high tech, low statistical comprehension | first-run wayfinding, ease of operation, Excel/CSV download, playing with the data selection, chart/graph appearance, missing data, keeping a history |
+| **Randy** | Policy analyst / journalist — recurrent; moderate tech, strong statistical reading | data provenance and source visibility, reliability and accuracy, comparing datasets or aspects, table layout, sharing a data table, using data alongside external sources |
+| **Marie** | Data scientist (economics) — recurrent; expert tech and statistics | the Developer API, bulk/entire-dataset download, metadata, latest data, onward visualisation and analysis |
+
+For **DLM / producer** work there is **no researched persona set** — only the role list in the
+product overview (statistician, statistical assistant, data reporter, database manager, data
+scientist, economist/analyst, methodology adviser, release officer). Name the role, but do not
+claim researched evidence for its behaviour. The DLM's central design problem is that these roles
+have wildly different guidance needs, so "as a user" makes the requirement ambiguous by
+construction — and a DLM request that hinges on unresearched user behaviour is worth flagging as a
+discovery gap rather than filling with assumption.
+
+If the request implies a user that no persona or role covers, say so explicitly in the ticket — an
+unresearched persona is a discovery finding, not a detail to invent past.
 
 **For a bug or support ticket:** Summary · Steps to reproduce and live example (logs, screenshots,
 test files, a link to the actual behaviour, healthcheck responses) · Expected behaviour ·

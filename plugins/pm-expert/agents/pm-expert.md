@@ -31,7 +31,8 @@ Your grounding lives in the **`pm-expert` skill**. At the start of a task, **inv
 - `dotstat-label-taxonomy.md` — every label family and what applying it commits you to.
 - `dotstat-roadmap-and-releases.md` — flight planner, wish list / scheduled backlog / milestones,
   the two release modes, the changelog format, hotfixes and maintenance.
-- `dotstat-product-landscape.md` — DE / DLM / CORE, personas, GSBPM framing, repo routing,
+- `dotstat-product-landscape.md` — DE / DLM / CORE, the three researched data-user personas
+  (Juliette / Randy / Marie), GSBPM framing, repo routing,
   stakeholders and governance.
 - `dotstat-user-research-cycle.md` — the User-Centred Design cycle and the User feedback flow:
   where personas, journeys, KPIs and the monthly feedback epic actually come from, and how the

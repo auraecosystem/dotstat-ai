@@ -30,10 +30,14 @@ defines the house format. It is a standard user story plus a functional-specific
 
 Two things to notice:
 
-- **The "As" slot explicitly accepts a persona.** For DLM work, name the persona from the
-  overview's list (statistician, methodology adviser, release officer, data reporter…) — because
-  the DLM's central problem is diverging skill levels, an unnamed persona leaves the requirement
-  genuinely ambiguous. See [[dotstat-product-landscape]] §3.
+- **The "As" slot explicitly accepts a persona — use a named one.** For **Data Explorer /
+  data-consumer** work there are three *researched* personas: **Juliette** (student, casual user),
+  **Randy** (policy analyst / journalist) and **Marie** (data scientist, API-first) —
+  [[dotstat-product-landscape]] §2b. For **DLM** work there is no researched set, only the
+  overview's role list (statistician, methodology adviser, release officer, data reporter…) —
+  [[dotstat-product-landscape]] §3; name the role, but don't claim research behind it. Because the
+  DLM's central problem is diverging skill levels, an unnamed persona leaves the requirement
+  genuinely ambiguous.
 - **"Organisation using the .Stat Suite" is not bureaucratic filler.** It's what makes demand
   breadth countable later, and it's what the requester label is derived from.
 
@@ -170,7 +174,10 @@ Two consequences for how you write and argue:
   (Microsoft Forms), feedback form, user interview (recorded, booked via Doodle, as "User testing"
   or "Meet us"), user testing, direct feedback, focus group, workshop. Name the one that fits, and
   say what it would settle.
-- **Personas and journeys already have a supply chain.** Personas are a PDF built from the Power-BI
+- **Personas and journeys already have a supply chain, and the current set is named.** The three
+  researched data-user personas are **Juliette** (student, casual), **Randy** (policy analyst /
+  journalist) and **Marie** (data scientist, API-first) — see [[dotstat-product-landscape]] §2b.
+  Personas are a PDF built from the Power-BI
   audience profile plus interview recordings; journeys and the user database complete the
   Research → Concept hand-off. Check what exists before inventing a persona in a ticket — and if
   the request implies a user nobody has researched, that gap is itself the finding.

@@ -118,7 +118,7 @@ flowchart LR
 | User database | **Excel** | The accumulating record of users and their input |
 | User dashboard | **Power-BI** | Built on the database |
 | Audience profile / KPIs | — | Both derived from the dashboard; **Google Analytics** feeds KPIs directly |
-| User personas | **PDF** | Fed by the audience profile **and** by the interviews — quantitative shape plus qualitative depth |
+| User personas | **PDF** — current set drafted on `dotstatsuite-documentation#203` | Fed by the audience profile **and** by the interviews — quantitative shape plus qualitative depth. The three current personas are summarised in [[dotstat-product-landscape]] §2b |
 | Monthly user feedback epic | **GitLab** | Fed straight from the feedback sources, bypassing the survey funnel |
 | Design workshop | **Figma / PPT / Miro** | Fed by the monthly epic |
 

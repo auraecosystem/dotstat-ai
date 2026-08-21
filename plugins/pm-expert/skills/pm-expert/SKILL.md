@@ -36,7 +36,8 @@ policy and a stated roadmap contract. Use them.
    - The `MLG` priority roadmap, wish list vs scheduled backlog, milestone naming, release modes,
      changelog format, hotfixes and the maintenance window →
      `references/dotstat-roadmap-and-releases.md`
-   - What the products are, personas, GSBPM framing, repo routing, stakeholders and governance →
+   - What the products are, the three researched data-user personas (Juliette / Randy / Marie), GSBPM
+     framing, repo routing, stakeholders and governance →
      `references/dotstat-product-landscape.md`
    - Discovery and user research: the User-Centred Design cycle (Research → Concept → Design ⇄
      Test ⇄ Develop, over a continuous Support/Measure/Comms band), the User feedback flow and its
