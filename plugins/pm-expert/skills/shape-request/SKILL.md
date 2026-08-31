@@ -180,6 +180,9 @@ most commonly skipped step, so don't skip it.
 
 Then, within its tier, cite the evidence (`dotstat-label-taxonomy.md`) and say what you used:
 
+- What the **Data Explorer pop-up survey** says about the affected segment, if this is DE work
+  (the `pm-expert` skill's `dotstat-de-survey-evidence.md`) — task success and satisfaction differ
+  sharply by segment, and several common asks already sit on the user-written backlog there.
 - How many member organisations have asked for this (count the requester labels across related
   tickets — the strongest evidence below the tier order).
 - Security severity (`Sec. severity::critical` / `Sec. severity::high`)?

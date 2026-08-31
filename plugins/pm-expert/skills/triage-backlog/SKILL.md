@@ -134,6 +134,12 @@ the evidence and **say which signals you used**:
   than an organisation's request, say which instrument produced it — survey, feedback form,
   interview, usability test — because a recorded one-on-one is depth from a doubly self-selected
   pool, not representative sampling, and shouldn't be presented as breadth.
+- **User-side survey evidence** — the Data Explorer pop-up survey (the `pm-expert` skill's
+  `dotstat-de-survey-evidence.md`): task success by segment, the failure census, and the
+  user-written competitive backlog. Two rules when citing it: **quote the segment split, not the
+  topline** (statisticians fail on workflow, policy on discovery — one lever will not lift both),
+  and **never read "couldn't find the data" as a coverage gap** — the census shows most such
+  reports are migration, selection-limit or reliability problems where the data already exists.
 - **Security severity** — `Sec. severity::critical` / `Sec. severity::high` escalate independently.
 - **Explicit priority** — `P1`, `P2`.
 - **Planning horizon** — `2025` / `2026` tags, often the MLG vote's period.

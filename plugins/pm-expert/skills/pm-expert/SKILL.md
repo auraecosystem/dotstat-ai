@@ -46,6 +46,10 @@ policy and a stated roadmap contract. Use them.
      `references/dotstat-user-research-cycle.md`
    - **The order of precedence (Support → blocking Bugs → MLG priorities)**, story/AC writing,
      slicing, discovery, audience register, review anti-patterns → `references/pm-craft.md`
+   - What two waves of the Data Explorer pop-up survey found — task success as a KPI, the two
+     unhappy segments (statisticians = workflow, policy = discovery), the failure census, the
+     user-written competitive backlog, and the guardrails for quoting any of it →
+     `references/dotstat-de-survey-evidence.md`
    - Where the authoritative source lives and the exact `glab` query to run →
      `references/pm-sources-map.md`
 
@@ -92,6 +96,13 @@ policy and a stated roadmap contract. Use them.
   Management Level Group each year or every two years — surface it, never re-rank it. "Blocking"
   is the release policy's defined test, not an adjective. Never let a scoring framework override
   this order. Full reasoning in `references/pm-craft.md` §3.
+- **Two kinds of demand evidence, and they answer different questions.** Requester labels give
+  *organisation-side* breadth (how many member organisations asked); the Data Explorer pop-up
+  survey gives *user-side* evidence (what users experience and where they fail) —
+  `references/dotstat-de-survey-evidence.md`. Use both and say which. When citing the survey,
+  respect its guardrails: the NPS scale is 1–10 and not externally benchmarkable, the headline
+  delta is not statistically significant, several option lists changed between waves, and a student
+  composition shift flatters the topline. **Quote the segment split, never the topline alone.**
 - **Price in the receiving end.** Every release costs SIS-CC member organisations QA effort — the
   release policy says so explicitly. Recommendations about scope and timing should reflect the
   deployers' cost, not only the team's capacity.

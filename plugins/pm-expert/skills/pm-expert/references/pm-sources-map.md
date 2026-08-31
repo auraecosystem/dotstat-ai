@@ -134,6 +134,7 @@ team for the current version rather than assuming:
 | User dashboard | Power-BI | No |
 | Audience profile, KPIs | Power-BI (+ Google Analytics) | No |
 | **User personas** | **GitLab work item `dotstatsuite-documentation#203`** (persona cards as attached images) | **Yes** — read the work item. Three researched *data-user* personas: Juliette (student), Randy (policy analyst/journalist), Marie (data scientist). Summarised in [[dotstat-product-landscape]] §2b. Still unpublished — the ticket says "To update in the documentation" |
+| **Data Explorer pop-up survey** | `Data_Explorer_user_survey.xlsx` (sheet `Form1`), plus a per-column analysis document | Partly — the **analysis is distilled into [[dotstat-de-survey-evidence]]**, which is enough for most PM questions. The workbook itself is not in GitLab; ask the PM team / UTF for it, and for any wave after 2025. ⚠️ The analysis document has no permanent home yet — worth filing alongside the personas |
 | **API users survey** | — | ticket `dotstatsuite-documentation#204` |
 | **Monthly user feedback epic** | **GitLab** | **Yes** — the one node that is queryable |
 | Design workshop material | Figma / PPT / Miro | No |

@@ -127,6 +127,7 @@ the signals available. Say which ones you used:
 | **Year tags** | `2025`, `2026` | Planning horizon — often the MLG vote's period. |
 | **Tier of demand** | `wish list` vs `s::scheduled backlog` | Where it already sits. |
 | **Requester weight** | `OECD platform`, `OECD migration success`, `Eurostat` dependency | Context, not a trump card. |
+| **User-side survey evidence** | The Data Explorer pop-up survey — [[dotstat-de-survey-evidence]] | Task success by segment, the failure census, and the user-written competitive backlog. The strongest *user* evidence, as demand breadth is the strongest *organisation* evidence. Quote the segment split, not the topline, and respect the guardrails in its §0. |
 
 **Not used — ignore them:** the `gravity::1/2/3` labels and GitLab issue **weight**. Neither is
 part of the process. Don't read, set, or cite them.
@@ -184,6 +185,10 @@ Two consequences for how you write and argue:
 
 Other evidence sources available here:
 
+- The **Data Explorer pop-up survey** — two analysed waves of task success, satisfaction by
+  segment, a failure census and a user-written competitive backlog:
+  [[dotstat-de-survey-evidence]]. Read it before commissioning new discovery on the DE side; much
+  of what teams reach for is already answered there.
 - The **requester labels** (who asked, how often) — the demand-breadth signal.
 - **Support tickets** (`t::support`) — misuse and confusion are discovery data, not noise.
 - **Measure**: product dashboards, product analytics, user satisfaction, performance and usage

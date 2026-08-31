@@ -16,7 +16,7 @@ GitLab state. Where the documentation and the live state disagree, the reference
 | Component | What it is | When it's used |
 |---|---|---|
 | **`pm-expert` agent** | An isolated-context PM persona (Read/Grep/Glob/Bash/WebFetch/WebSearch/Skill — read-only against GitLab) | Ask it directly for a grounded, sourced recommendation without spending your main context. Invoke with the Agent tool, or via `/pm-expert:ask-pm`. |
-| **`pm-expert` skill** | The knowledge core: `SKILL.md` + seven `references/*.md` | Any agent — including subagents already deep in a task — can invoke it to load PM grounding mid-work. |
+| **`pm-expert` skill** | The knowledge core: `SKILL.md` + eight `references/*.md` | Any agent — including subagents already deep in a task — can invoke it to load PM grounding mid-work. |
 | **`shape-request` skill** | Raw request → well-formed, labelled, prioritised work item | Turning an email, complaint, meeting note or idea into something that passes PM review first time. |
 | **`triage-backlog` skill** | Cluster, dedupe, count demand, prioritise, propose milestone scope | Grooming the wish list, planning a milestone, analysing demand across member organisations. |
 | **`review-spec` skill** | Review a ticket against the literal PO DoDs and the requirements checklist | Before Design or Dev picks it up; when a ticket keeps coming back. |
@@ -34,7 +34,7 @@ GitLab state. Where the documentation and the live state disagree, the reference
 
 ## The knowledge base
 
-`skills/pm-expert/references/` — seven files:
+`skills/pm-expert/references/` — eight files:
 
 | File | Covers |
 |---|---|
@@ -43,6 +43,7 @@ GitLab state. Where the documentation and the live state disagree, the reference
 | `dotstat-roadmap-and-releases.md` | Flight planner, **the `MLG` priority roadmap**, the three demand tiers, milestone naming, milestone vs component releases, the changelog format, hotfixes and the 9-month maintenance window |
 | `dotstat-product-landscape.md` | DE / DLM / CORE, functional visions, the three **researched data-user personas** (Juliette / Randy / Marie), GSBPM framing, repo→product routing, stakeholders and governance |
 | `dotstat-user-research-cycle.md` | The User-Centred Design cycle (Research → Concept → Design ⇄ Test ⇄ Develop, over a continuous Support/Measure/Comms band, owned by the UTF) and the User feedback flow with its tool chain — plus how the `pm::` labels map onto the cycle |
+| `dotstat-de-survey-evidence.md` | What two waves of the Data Explorer pop-up survey (2024 n=311, 2025 n=254) found — task success as a KPI, the two unhappy segments, the failure census, the user-written competitive backlog, and the guardrails for quoting any of it |
 | `pm-craft.md` | **The order of precedence (Support → blocking Bugs → MLG priorities)**, the house story format, acceptance criteria, evidence for ranking within a tier, slicing, discovery, audience register, review anti-patterns |
 | `pm-sources-map.md` | The authoritative doc pages, the issue templates, and the exact `glab` queries — plus the neighbouring plugins not to duplicate |
 
@@ -106,6 +107,6 @@ Several skills shell out to `glab`, so authenticate once with `glab auth login`.
 
 A PM who works in the browser rather than in Claude Code can get the same knowledge core as a
 **claude.ai Project**: use the `pm-expert` agent body as the custom instructions (trimmed of
-tool-specific lines) and upload the seven `references/*.md` as Project knowledge. `pm-sources-map.md`
+tool-specific lines) and upload the eight `references/*.md` as Project knowledge. `pm-sources-map.md`
 is the one to adapt — its `glab` commands don't run in a browser, so replace them with the GitLab
 URLs. See `../sdmx-expert/PM-CLAUDE-AI-SETUP.md` for the same recipe written out in full.

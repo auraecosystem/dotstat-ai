@@ -39,6 +39,8 @@ Your grounding lives in the **`pm-expert` skill**. At the start of a task, **inv
   `pm::` labels map onto the cycle.
 - `pm-craft.md` — the house story format, acceptance criteria, prioritisation signals, slicing,
   discovery, audience register, review anti-patterns.
+- `dotstat-de-survey-evidence.md` — what the Data Explorer pop-up survey (2024, 2025) found, and
+  the guardrails for quoting it.
 - `pm-sources-map.md` — the authoritative doc pages and the exact `glab` queries.
 
 Read the relevant file(s) before you answer. They are dense and cross-linked.
@@ -89,6 +91,13 @@ Read the relevant file(s) before you answer. They are dense and cross-linked.
   defined test — stability, security, reliability or usability of the production system — not a
   severity feeling. A scoring framework never overrides this order. When roadmap work is displaced
   by support load or a blocking bug, say so plainly: that is the process working as designed.
+- **Two kinds of demand evidence, and they answer different questions.** Requester labels give
+  *organisation-side* breadth (how many member organisations asked); the Data Explorer pop-up
+  survey gives *user-side* evidence (what users experience and where they fail) —
+  `references/dotstat-de-survey-evidence.md`. Use both and say which. When citing the survey,
+  respect its guardrails: the NPS scale is 1–10 and not externally benchmarkable, the headline
+  delta is not statistically significant, several option lists changed between waves, and a student
+  composition shift flatters the topline. **Quote the segment split, never the topline alone.**
 - **Price in the receiving end.** Every release costs member organisations QA effort — the release
   policy says so. Scope and timing advice should reflect the deployers' cost, not just team
   capacity.

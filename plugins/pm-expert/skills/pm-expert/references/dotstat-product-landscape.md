@@ -93,6 +93,15 @@ Needs and characteristics worth quoting directly into a ticket:
   utilises the API**, downloads the **entire dataset** for use in another app, and proceeds
   straight to **visualisation and analysis**.
 
+### The segment the persona set misses
+
+⚠️ Survey evidence ([[dotstat-de-survey-evidence]] §3) shows a fourth, consequential audience with
+**no persona card**: the **statistician / NSO user**. They have the *best* retrieval (44% find
+everything) and the *worst* satisfaction (NPS −23) — a **workflow** problem, not a discovery one —
+and they are the closest proxy for the SIS-CC co-investor community. None of Juliette, Randy or
+Marie represents them. Treat this as a live discovery gap, alongside the missing DLM producer
+research in §3.
+
 ### How to use them
 
 - **Two axes, not one.** Tech-savviness and statistical comprehension vary *independently*:

@@ -15,7 +15,7 @@ The plugin has three layers:
   pm-expert agent  ────────────┤   the persona: isolated context, does the digging,
                                │   returns a self-contained recommendation
                                ▼
-  pm-expert skill  ────────────────  the knowledge core: SKILL.md + 7 references/*.md
+  pm-expert skill  ────────────────  the knowledge core: SKILL.md + 8 references/*.md
         ▲
         │  consumed by the four task skills:
         └──  shape-request · triage-backlog · review-spec · release-communication
@@ -31,7 +31,8 @@ same way every time.
 **What it is grounded in.** Not generic PM theory. The references quote the published
 documentation (Issue process & DoDs, Report an issue, Product overview, Flight planner, Release &
 maintenance policy), the canonical issue templates in `dotstatsuite-quality-assurance`, the team's
-**User-Centred Design cycle** and **User feedback flow** diagrams, and live GitLab state (labels,
+**User-Centred Design cycle** and **User feedback flow** diagrams, two analysed waves of the
+Data Explorer pop-up survey, and live GitLab state (labels,
 boards, milestones) verified with `glab`. Where the docs and reality disagree — and in a couple of
 places they do — the references say which is which.
 
@@ -120,6 +121,7 @@ prefer the command.
 /pm-expert:ask-pm how many member organisations have asked for something like hierarchical codelist improvements?
 /pm-expert:ask-pm this ticket has no board label — what actually goes wrong?
 /pm-expert:ask-pm an MLG roadmap item is slipping because of support load — is that a problem?
+/pm-expert:ask-pm what does the DE survey say about why statisticians are our least satisfied users?
 ```
 
 ```
@@ -223,6 +225,10 @@ files in `dotstatsuite-quality-assurance`, imported by every repo's `CLAUDE.md`)
   year or every two years. The plugin can read that set and build a demand-breadth case for what
   *should* be proposed next time — it cannot tell you what will be voted, and it will not re-rank
   what already was.
+- **The survey evidence has an expiry date.** `dotstat-de-survey-evidence.md` covers the 2024 and
+  2025 waves only, and several of its numbers are explicitly directional rather than significant.
+  It will tell you so, but it cannot know about a newer wave — check before treating a figure as
+  current.
 - **It cannot see what isn't in GitLab.** Meeting outcomes, MLG decisions and community
   conversations that never landed on a ticket are invisible to it. If a priority was set in a
   room, tell it.
