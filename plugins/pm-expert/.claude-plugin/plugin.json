@@ -1,0 +1,9 @@
+{
+  "name": "pm-expert",
+  "version": "0.1.0",
+  "description": "Product-management expert for the .Stat Suite: an agent, a knowledge skill grounded in the team's real product process (production cycle & PO Definitions of Done, the pm::/t::/s:: label taxonomy, the order of precedence Support -> blocking Bugs -> MLG priorities, the MLG priority roadmap, the flight planner, milestones, the release & maintenance policy, the User-Centred Design cycle and User feedback flow, and two analysed waves of the Data Explorer pop-up survey), four PM workflow skills (shape-request, triage-backlog, review-spec, release-communication — the latter covering the SIS-CC Mailchimp newsletter as well as the changelog and release notes), and the /pm-expert:ask-pm command.",
+  "author": {
+    "name": "Jean-Baptiste Nonin",
+    "email": "jean-baptiste.nonin@oecd.org"
+  }
+}
