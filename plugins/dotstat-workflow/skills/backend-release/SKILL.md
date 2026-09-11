@@ -189,6 +189,38 @@ branch with tracked modifications.
 - Version convention: 4th digit = OECD-specific rebuild of the same upstream
   (e.g. `v10.11.6.1`). Release commit only touches `CHANGELOG.md` (no
   version.json — the version is injected at build time).
+- **Refresh the SIS-CC mirrors of the ESTAT repositories first.** "Update
+  SIS-CC mirrors of ESTAT repositories" is the first technical task on every
+  NSI deploy ticket, and `build` clones `nsi`, `maapi.net` and
+  `authorization.net` from those mirrors
+  (`gitlab.com/sis-cc/eurostat-sdmx-ri/*.mirrored`) at the version branch
+  pinned in `.gitlab-ci.yml` (`nsi_branch`, `maapi_branch`,
+  `authorization_branch`) — a stale mirror silently builds a stale NSI. Use
+  the `sync-mirrors` CI job of the nsi-ws project (bare-clone from the EC SDLC
+  GitLab, `https://sdlc.webcloud.ec.europa.eu/sdmxri/source/<NAME>.git`, then
+  `git push --mirror` to each SIS-CC mirror):
+  - Run it **manually** in any pipeline (it is optional there and never
+    blocks), or let a **pipeline schedule** with `SYNC_MIRRORS=true` run it
+    automatically (then `allow_failure: false`, so a failed scheduled sync is
+    visible). `SYNC_MIRRORS_DRY_RUN=true` is a non-destructive check;
+    `SYNC_MIRRORS_REPOS` limits the run to a subset of the nine upper-case
+    project names (`AUTHDB.SQL AUTHORIZATION.NET DR.NET
+    ESTAT_SDMXSOURCE_EXTENSION.NET MAAPI.NET MSDB.SQL NSIWS.NET SDMXSOURCE.NET
+    SR.NET`).
+  - It needs the `ESTAT_GIT_TOKEN` (`read_repository` on the EC server) and
+    `MIRROR_GIT_TOKEN` (`write_repository`, owned by a Maintainer of
+    `sis-cc/eurostat-sdmx-ri` — every mirror's `master` is protected) CI/CD
+    variables. They are **masked but deliberately not protected**, so the job
+    runs from any branch; it fails fast with an explicit message when either
+    is missing.
+  - Expected trace when nothing changed upstream: `Everything up-to-date` for
+    each repository, then `sync-mirrors: all repositories synced`. It is a
+    mirror push: refs deleted on the ESTAT side are deleted on the mirror too.
+    Afterwards confirm the mirrors carry the version branches the release pins.
+  - Fallback: the local scripts in `estat-repository-sync/` (`init.all.sh`
+    once, then `update.all.sh`). They need an EC SDLC access token in the git
+    credential store (EU Login account; user name `oauth2`, token as the
+    password) — see that directory's `README.md`.
 - The `build` job is **manual** and reads `NSI_WS_VERSION`. Job-level variables
   via the play API do NOT reach it reliably — **create a pipeline with the
   variable instead**: `POST /projects/:id/pipeline` with JSON body
