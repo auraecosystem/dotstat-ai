@@ -81,7 +81,9 @@ flag in inline comments and push to the same branch first). Only after the MR(s)
 ready, move the ticket to `s::peer-review`; the later `s::qa` move belongs to the peer
 reviewer per the issue process. Summarise — in the MR description and for the developer —
 what was changed, how it was verified (which local checks ran and their result), and
-anything skipped.
+anything skipped. If the fix changed what the ticket should say (root cause now known, the
+symptom broader or narrower than filed), rewrite its title and description per
+`create-ticket` §8 — symptom-first title, PM-readable first section, draft shown first.
 
 ## Guardrails
 
