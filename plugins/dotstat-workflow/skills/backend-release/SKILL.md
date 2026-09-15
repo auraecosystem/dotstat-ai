@@ -6,7 +6,9 @@ description: Run a full .Stat Suite backend release from a release-orchestration
 # .Stat Suite Backend Release
 
 Distilled from the kiwi v2 release run
-(https://gitlab.com/sis-cc/.stat-suite/dotstatsuite-quality-assurance/-/work_items/139).
+(https://gitlab.com/sis-cc/.stat-suite/dotstatsuite-quality-assurance/-/work_items/139)
+and refined by the kiwi August (https://gitlab.com/sis-cc/.stat-suite/dotstatsuite-quality-assurance/-/work_items/157)
+and kiwi final (https://gitlab.com/sis-cc/.stat-suite/dotstatsuite-quality-assurance/-/work_items/170) runs.
 Front-end and Excel add-in have their own release cycles — out of scope here.
 
 ## 0. Scope and inputs
@@ -41,6 +43,14 @@ Front-end and Excel add-in have their own release cycles — out of scope here.
   merges, and a ticket may have shipped in an *earlier* release already (then it
   is just closed now, with no changelog entry). Tickets with no MRs at all are
   closed with the rest and get no changelog entry.
+- **A ticket on another milestone whose fix is in the delta** (e.g. a `t::QA bug`
+  filed on the JS milestone because it was never exposed in a release) ships with
+  the master merge: give it its changelog entry, but leave its milestone and its
+  state to its owner — do not re-milestone or close it on your own (kiwi final:
+  get-data #126, ruling by the PM).
+- **Tickets homed in repos without a release cycle** (quality-assurance,
+  ai-toolkit, documentation, kube-core-rp) whose MRs are already on their
+  master are simply closed with the release — nothing to build or tag there.
 - Map tickets to repos. Also inventory repos with `origin/master..origin/develop`
   deltas that carry cross-repo ticket work (e.g. data-access changes driven by a
   transfer ticket) — they release too, even with no ticket of their own.
@@ -54,6 +64,23 @@ Front-end and Excel add-in have their own release cycles — out of scope here.
   including tags that live only on **side branches** (hotfixes are cut there;
   e.g. a `v32.0.0` tag on branch `32.0.0` while master says 31.1). Also check the
   package feeds.
+- **Make sure the local clone cannot lie about tags.** `git remote -v` must list
+  only `origin`. A stray second remote — e.g. a `glab-base` remote left behind
+  by a `glab … -R <other-repo>` call, pointing at core-common — imports *that*
+  repo's tags on every fetch (VS Code auto-fetch included): the transfer clone
+  kept showing common's `v9…v31` as "relic transfer tags", purges came back
+  within minutes, and in the kiwi August run `git push origin v19.0.0` pushed a
+  2023 **common** commit as the transfer release tag. Remove such remotes, then
+  compare `git tag -l` with `git ls-remote --tags origin` and delete every
+  local-only tag before any tagging.
+- **Semver precedents** (so the next run does not re-debate them): a required
+  DataDB upgrade alone is *minor* (transfer 18.2.0 with DataDB 8.3.0, get-data
+  3.1.0 with DataDB 8.7); a removed public property of a NuGet package is
+  *major* even when no consumer used it (common 31.0.0); an internal refactor
+  with unchanged API and configuration is a *patch* (auth 12.0.1). A consumer
+  pinned to a *stable* producer version that is re-released in the same run is
+  re-pinned to the new release — the release build validates the combination
+  (auth 12.0.1 → Common 31.0.0).
 - **Default scope rule: a repo with merged MRs belonging to a release-column
   ticket is IN the release** — including repos touched by *cross-repo* tickets
   homed elsewhere (e.g. a getdata-homed tooling ticket with MRs merged into
@@ -155,11 +182,29 @@ branch with tracked modifications.
 5. **User review checkpoint** — show the release-commit diff, wait for approval.
 6. Commit, `git push origin master`, **wait for a successful master pipeline**
    (it publishes NuGet to the public feed, pushes the Docker image and usually
-   deploys staging).
+   deploys staging). **Known exception — the postman-on-master circularity:**
+   the get-data and transfer master pipelines run `mssql-postman-test` against
+   the docker-compose **master** demo (`DOCKER_COMPOSE_BRANCH=master`), which is
+   only updated at the end of the release, so that job fails on the first run
+   *by design* and `deploy-staging` + `container_scanning` are skipped with it.
+   Proceed once `unit test`, `publish public feed` and `release-refs` are green,
+   and **retry the job after the compose release commit is pushed** — the retry
+   also runs the skipped jobs. Before proceeding, confirm the failure is the
+   pairing and not the code: the identical develop content's pipeline is green
+   (its postman job pairs with compose develop), or a local `docker run` of the
+   `:master` image reproduces the expected startup error. Signatures seen:
+   `curl -sf … /health` exit 22 in the health wait (a DB-version prerequisite —
+   get-data 3.1.0 on a DataDB 8.6 demo reports `Unhealthy`) and
+   `container <svc> exited (139)` under `compose up --wait` (an unhandled startup
+   exception — transfer 20.0.0 without `auth__sdmxAuthorizationUrl`).
 7. `git branch A.B.C master && git push origin A.B.C` (version branch).
-8. Tags: `git tag <releasename> master` (create, or **move** with
-   `git tag -f` + `git push -f origin <releasename>` if it exists) and
-   `git tag vA.B.C master`; push both. **Tag pipelines only re-tag the existing
+8. Tags: `git tag -a <releasename> -m "<releasename>" master` (annotated;
+   create, or **move** with `git tag -f -a` + `git push -f origin <releasename>`
+   if it exists) and `git tag -a vA.B.C -m "vA.B.C" master`. **Assert both
+   resolve to master before pushing** (`git rev-parse 'vA.B.C^{commit}'`): a
+   pre-existing local tag makes `git tag -a` fail — good — and if that check is
+   skipped, `git push origin vA.B.C` pushes whatever the local tag is (see the
+   stray-remote note in §2). Push both. **Tag pipelines only re-tag the existing
    Docker manifest** (`buildx imagetools`) — they need the master pipeline's
    image to exist, which is why step 6 must be green first. Wait for the
    branch/tag pipelines.
@@ -183,6 +228,16 @@ branch with tracked modifications.
   (develop keeps floating `develop` pins), **no CI** (nothing to wait for).
 - All pinned image tags must already exist on Docker Hub (release the services
   and re-tag NSI first).
+- **Final / repeated run under the same name** (master already pins the release
+  name from an earlier run): nothing is left for a separate release commit, so
+  merge with `git merge --no-ff -m "<Name> <orchestration-ticket-URL>" develop`
+  and let the merge commit be the named release commit. Front-end edits that
+  live only on master (a newer `JS_RELEASE_TAG`, the data-viewer service
+  removal) must survive; they show up in the residual diff as the only
+  differences beside the pins.
+- **config-data**: `repository/compare?from=master&to=develop` — front-end-only
+  deltas (i18n, lock files) need nothing; a backend delta is merged
+  develop→master only after the Docker named tags have moved.
 
 ### dotstatsuite-core-sdmxri-nsi-ws (NSI + MAAPI)
 
@@ -237,6 +292,12 @@ branch with tracked modifications.
   state — that is normal, do not wait on them. Merge-back to develop: yes.
 - Staging deploys are separate **manual** jobs — a DevOps decision, highlight
   to the user rather than run.
+- **Unchanged NSI** (the `nsi_branch` / `maapi_branch` / `authorization_branch`
+  pins are identical on develop and master): no rebuild. Housekeeping only —
+  fast-forward master to develop, move the release-name git tag to master, leave
+  the resulting master pipeline in its `manual` state (never play `build`), keep
+  the previous `vX.Y.Z.W` images, drop `:new:` from the milestone row, and say
+  in the summary comment that the `kiwi` git tag now sits after the `vX` tag.
 
 ### core-common / core-config
 
@@ -247,9 +308,14 @@ branch with tracked modifications.
 
 - Publishes `DotStat.DataAccess.NuGet` + `DotStat.Test.Shared` and two Docker
   images. **`siscc/dotstatsuite-devops-db-config` has no tag-triggered publish
-  job** — after the release, re-tag it manually:
+  job** — after the release, re-tag it manually from the **release-commit
+  short-SHA tag** the master pipeline pushed (verify its digest equals
+  `:master` and is multi-arch first), never blindly from `:latest`:
   `docker buildx imagetools create -t siscc/dotstatsuite-devops-db-config:vA.B.C
-  siscc/dotstatsuite-devops-db-config:latest` (+ release-name tag).
+  -t siscc/dotstatsuite-devops-db-config:<releasename>
+  siscc/dotstatsuite-devops-db-config:<sha8>`. Docker Desktop's stored login is
+  enough — do not probe it with `docker-credential-desktop list` (it hangs),
+  just run the command and verify the tags on Docker Hub.
 - Local tests need SQL Server (a local container works; CI uses a service).
 
 ## 6. Verification
@@ -264,6 +330,18 @@ branch with tracked modifications.
   - transfer: `https://transfer-demo.siscc.org/health`
   - auth: `https://authz-demo.siscc.org/health`
   Expect `Healthy` and `version: A.B.C+<release-commit-sha>`.
+- **How staging deploys work** (kube-core-rp has **no CI**; manifests are applied
+  by hand with `kubectl apply`): `deploy-staging` on a master pipeline only runs
+  `kubectl set image`, so the pod restarts with whatever env the last apply
+  left; dbup runs as **init containers** of the transfer and NSI deployments, so
+  the transfer rollout migrates the staging DataDB — a service that requires the
+  new DB version (get-data 3.1.0 → DataDB 8.7) must deploy *after* transfer;
+  with one replica, a rolling update and a readiness probe, a new version that
+  cannot start **never goes live while the old pod keeps serving**. A required
+  new key (transfer 20.0.0 `auth__sdmxAuthorizationUrl`) therefore shows up as
+  "staging still on the old version", not as an outage, until DevOps merges
+  *and applies* the manifest. Raise the manifest MR at the version-proposal
+  checkpoint and re-check the health page after the apply.
 - **DevOps highlights** (report, don't do): open kube-core-rp MRs that are part
   of the release (staging manifests are merged/deployed at release time), NSI
   manual staging deploys, image-pin inconsistencies in the manifests.
@@ -278,11 +356,17 @@ branch with tracked modifications.
 ## 7. GitLab wrap-up
 
 1. **Close all the milestone's `s::release` tickets** (`state_event=close`;
-   keep the `s::release` label — that is the convention).
+   keep the `s::release` label — that is the convention). Closing notifies the
+   watchers, so it is an approval checkpoint (§9) — run the closes as direct
+   `glab api` calls, not from a wrapper script.
 2. **GitLab releases**: name = tag = `vA.B.C`, empty description, on each
    released repo (`POST /projects/:id/releases` with `tag_name` + `name`).
    Not for docker-compose (named tags only).
-3. **Milestone page** (group milestone description):
+3. **Milestone page** (group milestone description; externally visible, so an
+   approval checkpoint — §9). The REST endpoint takes the milestone **id**, not
+   the iid (`PUT groups/sis-cc/milestones/<id>`; `…/milestones?iids[]=<iid>`
+   returns the id), and the stored text is CRLF — keep the line endings so the
+   diff stays reviewable:
    - `## summary` table with ALL apps/svcs (released rows marked `:new:`):
      kubernetes | named tags | releases & semver tags | images | NuGet package.
      Repos not re-released keep their previous release row (e.g. common/config
@@ -344,6 +428,17 @@ branch with tracked modifications.
   volumes, no host-port/name collisions: strip `container_name`, rename the
   network, `ports: !override []`) and read the service logs CI throws away.
   Watch host resources — a parallel SQL Server can OOM-kill the user's own demo.
+- **`pipelines?sha=` needs the full 40-character SHA** — a short SHA returns an
+  empty list and a watcher loops until its timeout; `pipelines?ref=master&per_page=1`
+  is the quick alternative. Parse `glab api` output with a tolerant decoder
+  (`json.JSONDecoder().raw_decode`) — it can carry trailing data.
+- **macOS has no `timeout`**; use the tool's own timeout for long commands.
+- **Auth build side effect**: building auth regenerates the tracked
+  `DotStatServices.AuthorizationManagement/DotStatServices.AuthorizationManagement.xml`;
+  `git checkout` it before committing the release.
+- **Wrapper scripts vs direct commands**: an auto-mode classifier may block a
+  shell script that performs mutating `glab` calls while the same calls typed
+  inline are allowed — keep GitLab writes as direct commands.
 - **Merge direction truth-check**: after any develop→master release merge,
   `git diff master develop` should reduce to exactly the intended release-only
   changes. Silent mis-merges happen when master carried old hotfix-era edits.
@@ -355,3 +450,5 @@ branch with tracked modifications.
 3. Any scope addition mid-release (extra repo, CI/compose fix, image re-tags
    needing credentials).
 4. Posting the orchestration-ticket comment (§7.4).
+5. Closing the release tickets and editing the milestone description
+   (§7.1, §7.3) — one approval may cover all three wrap-up actions.
