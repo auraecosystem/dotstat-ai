@@ -122,9 +122,28 @@ details in the suite `README.md`):
 
 Use the `create-mr` skill conventions: one commit, message ending with the
 **feature ticket's** URL; MR targets `master`, opened as a **draft** for the test
-owner's review. The QA repo's MR pipeline runs the suite on the changed files
-automatically. In the description: what is covered, where the expected values come
-from (ticket / spec / owner), and anything deliberately not covered.
+owner's review. The QA repo's MR pipeline (the review gate) runs the suite on the
+changed files automatically — **against the `develop` service images**. When the
+new tests depend on a service fix that is still in its own MR (the usual case for
+a coverage MR drafted together with the fix), the gate stays red until that MR
+merges unless the QA MR **pins the service build**: put
+
+```
+ci-images: get-data=<8-char short sha>
+```
+
+as the **first line** of the MR description (keys: `transfer`, `get-data`,
+`auth`, `nsi`, `dbup`; images not listed stay `develop`). The tag is the short
+SHA the service MR pipeline's `release-refs` job publishes to Docker Hub as
+`siscc/<image>:<short-sha>` — automatic on an MR pipeline, **manual** on a plain
+branch pipeline — so open the service MR first and wait for the tag before
+creating the QA MR. Editing the description later does not start a pipeline:
+re-run the MR pipeline after adding the line. Once the service MR is merged,
+remove the pin and re-run the gate, so the MR is proven against what `master`
+will run with (the mechanism of QA#178; see "My tests need a service fix that is
+not merged yet" in the suite `README.md`). In the description: what is covered,
+where the expected values come from (ticket / spec / owner), and anything
+deliberately not covered.
 
 ## Report mode — coverage-gap analysis
 
