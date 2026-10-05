@@ -47,7 +47,8 @@ POST  /{version}/validate/sdmxFileImport | /validate/excel | /validate/transferD
 POST  /{version}/optimize/dsd   GET /{version}/optimize/info     # HPR
 POST  /{version}/tune/dsd       GET /{version}/tune/info         # index tuning
 POST  /pointintime/rollback     POST /pointintime/restoration    # PIT
-POST  /{version}/init/allMappingsets                             # MAAPI mapping-store init
+# {version}: 1.2, 2 and 3 are kept; 4 is current. Version 4 has no mappingset operation: the
+# service no longer manages the NSI mappingsets (GetData reads the data database directly).
 ```
 Common params: `dataspace`, `dataflow` (`AGENCY:ID(VERSION)`), `validationType` (`basic`/`advanced`), `targetVersion`/`sourceVersion` (0 Live / 1 PIT), `PITReleaseDate`, `restorationOptionRequired`, `Optimize`, `lang`. See [`dotstat-sdmx-deltas.md`](dotstat-sdmx-deltas.md) for action types and PIT/HPR semantics.
 
