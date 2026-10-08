@@ -14,15 +14,19 @@ single backend change. It loads **one small fixture**, not a whole suite.
 - **This skill** = spin up + one small fixture + assert a specific behaviour + optional
   before/after image swap. Fast, surgical, `curl`-based.
 - **NOT this skill:**
-  - Full **Postman** regression suite → broad pre-merge/release coverage, now
-    **committed in the QA repo** under `FunctionalTests/postman/` (7 collections +
-    environments, Collection v3 YAML — QA#144 is merged; that folder's `README.md`
-    is the canonical guide). Run it with the **Postman CLI** against this skill's
-    compose stack: `postman collection run "collections/<name>" -e
-    "environments/docker-compose.environment.yaml"` per collection. A dedicated
-    suite-runner skill (subset selection, before/after image swaps, known-quirk
-    ledger) is still future work; **authoring** new coverage is the
-    `extend-postman-tests` skill.
+  - Full **Postman** regression suite → broad pre-merge/release coverage,
+    **committed in the QA repo** under `FunctionalTests/postman/` (nine collections
+    + environments, Collection v3 YAML; that folder's `README.md` is the canonical
+    guide). Run it with the **Postman CLI** against this skill's compose stack the
+    way CI does, one top-level folder at a time:
+    `postman collection run "collections/<collection>" -e
+    "environments/docker-compose.environment.yaml" -i <folder id> --bail` (the id
+    is the `id:` line of the folder's `.resources/definition.yaml`; the folders
+    are independent, so any subset works, and `--bail` stops the folder at its
+    first failed assertion). For a before/after, swap the image tag with this
+    skill's compose overrides and run the same folders twice. There is no separate
+    suite-runner skill: a subset run is that one-liner. **Authoring** new coverage
+    is the `extend-postman-tests` skill.
   - **k6 performance** runs → use the `k6-performance-tests` skill.
 - If the user only wants a quick check and already has a stack running, skip the bring-up
   and jump to the token + query steps.
