@@ -145,6 +145,23 @@ not merged yet" in the suite `README.md`). In the description: what is covered,
 where the expected values come from (ticket / spec / owner), and anything
 deliberately not covered.
 
+The service MR has the mirror-image pin. Its own Postman jobs
+(`mssql-postman-test`) run the suite of QA `master`, so when the coverage MR
+changes an expected body, the service MR stays red until the coverage MR merges
+— unless the service MR description carries
+
+```
+qa-tests-ref: <QA branch name>
+```
+
+near its top (a branch or tag name, not a SHA; the mechanism of QA#184). Its
+jobs then clone the collections **and the fixtures** from that branch and print
+`Postman suite: <branch>` next to `Service images:` in the trace. Add the line
+to the service MR when you open it (or ask the developer to), re-run its
+pipeline after editing the description, and drop it once the coverage MR is
+merged. With both lines in place the two MRs are green before either merges,
+whatever the merge order.
+
 ## Report mode — coverage-gap analysis
 
 Read-only. Map the suite (collection/folder tree, request URLs and methods)

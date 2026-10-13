@@ -120,6 +120,13 @@ glab mr create --draft --remove-source-branch --title "<title>" \
   author sign-off**. Never mark the MR ready yourself.
 - The MR description should summarize the change, link the ticket, and state how the
   change was verified (which checks ran and their result) and anything skipped.
+- When the change comes with a Postman coverage MR in the QA repository that
+  changes expected bodies, start the service MR description with
+  `qa-tests-ref: <QA branch>`: its Postman jobs then run that branch of the suite
+  instead of `master`, so the service MR is green before the coverage MR merges
+  (QA#184; the `extend-postman-tests` skill has the details and the `ci-images:`
+  twin for the QA side). Remove the line and re-run the pipeline once the
+  coverage MR is merged.
 - **Own-ticket-only references** in the MR title, description, and any later
   comments: only this MR's ticket may appear as `#N` or a URL. Neutralize
   mentions of other tickets (escaped `\#N`, plain text, or a backticked URL) so
