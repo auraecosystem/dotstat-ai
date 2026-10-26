@@ -16,8 +16,10 @@ Nothing is posted, labelled or edited.
 ## Inputs
 
 - Nothing is required. The user is the `glab`-authenticated account; the day is the
-  previous working day (the last weekday before today — public holidays are not
-  known to the script, so pass `--day` when the last working day was earlier).
+  last working day with activity: the script starts at the previous weekday and,
+  when it finds no event and no time logged there, treats it as a day off (a public
+  holiday it cannot know) and steps back one weekday at a time, up to ten, naming
+  the days it skipped. `--day` reports exactly that day.
 - Needs `glab` authenticated (`glab auth status`) and Python 3.9 or newer.
 - Optional: a specific day (`--day YYYY-MM-DD`), another user (`--user <username>`).
 - Always include the current day as well (`--today`): anything done in the morning
@@ -81,6 +83,9 @@ Rules:
   a merged service MR). Name people by username or first name, as the team does.
 - **Logged** is the time on that ticket for that day; "nothing" when none, and a
   one-line total for the day under the previous-day group when it helps.
+- **When the digest skipped days**, open the status with one line naming them as
+  days off ("Friday 23 October: day off, no activity"), then the groups of the last
+  active day under its own date, so the listeners know which day is being reported.
 - Keep it short: no preamble, no explanation of the collection, no bullet longer
   than two sentences. Lead the reply with anything that changed since the user last
   looked (a merge, a red pipeline, a reassignment) — that is what they need to say.

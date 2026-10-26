@@ -2,18 +2,21 @@
 """Collect one GitLab user's activity for the stand-up, grouped by ticket.
 
 Prints a Markdown digest of raw facts (events, time logged, ticket and MR
-state) for the previous working day and, with --today, for the current day
-up to now. The stand-up summary is written from this digest; the script
-itself makes no judgement calls.
+state) for the last working day with activity and, with --today, for the
+current day up to now. A weekday with no event and no time logged counts as a
+day off (a public holiday the script cannot know), so the digest steps back
+from the previous weekday to the last one with activity and names the days it
+skipped. The stand-up summary is written from this digest; the script itself
+makes no judgement calls.
 
 Reads GitLab through `glab api` GETs only (REST, plus one GraphQL query for the
 time logs, also sent as a GET so the draft-first write gate stays silent). It
 writes nothing. Needs Python 3.9 or newer.
 
 Usage:
-  standup-digest.py                 # previous working day
+  standup-digest.py                 # last working day with activity
   standup-digest.py --today         # ... plus today, as a second section
-  standup-digest.py --day 2026-10-13 [--today]
+  standup-digest.py --day 2026-10-13 [--today]   # exactly that day
   standup-digest.py --user someone  # another username (default: the glab user)
 """
 import argparse
@@ -30,6 +33,8 @@ TICKET_URL = re.compile(r"https://gitlab\.com/([\w./-]+?)/-/(?:work_items|issues
 BRANCH_IID = re.compile(r"^(\d+)_")
 # The trailer GitLab writes into a merge commit: `See merge request <path>!<iid>`.
 MERGE_REQUEST_REF = re.compile(r"See merge request [\w./-]+!(\d+)")
+# How many weekdays without activity the default day may step back over.
+MAX_DAYS_OFF = 10
 
 
 def glab(path, *args):
@@ -274,8 +279,8 @@ def hours(seconds):
     return f"{h:g}h"
 
 
-def section(label, day, user_id, username, res):
-    print(f"\n## {label} ({day.isoformat()}, {day.strftime('%A')})\n")
+def collect(day, user_id, username, res):
+    """The user's events of that local day, the time logged per ticket, and loose lines."""
     # `after` and `before` are exclusive UTC dates: ask for the UTC days around the
     # local day as well, then keep the events of the local day only.
     after = (day - dt.timedelta(days=2)).isoformat()
@@ -283,6 +288,20 @@ def section(label, day, user_id, username, res):
     events = [e for e in paged(f"users/{user_id}/events?after={after}&before={before}&sort=asc")
               if local_day(e["created_at"]) == day]
     logged, loose = timelogs(username, day, res)
+    return events, logged, loose
+
+
+def has_activity(facts):
+    return any(facts)
+
+
+def section(label, day, facts, res, skipped=()):
+    print(f"\n## {label} ({day.isoformat()}, {day.strftime('%A')})\n")
+    for d in skipped:
+        print(f"_No GitLab activity and no time logged on {d.isoformat()} ({d.strftime('%A')}): treated as a day off._")
+    if skipped:
+        print()
+    events, logged, loose = facts
 
     groups = defaultdict(list)
     mrs_by_ticket = defaultdict(set)
@@ -339,7 +358,7 @@ def section(label, day, user_id, username, res):
 
 def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--day", help="the day to report (YYYY-MM-DD); default: the previous working day")
+    ap.add_argument("--day", help="the day to report, exactly (YYYY-MM-DD); default: the last weekday with activity")
     ap.add_argument("--today", action="store_true", help="also report the current day so far")
     ap.add_argument("--user", help="GitLab username; default: the glab-authenticated user")
     args = ap.parse_args()
@@ -355,12 +374,25 @@ def main():
         sys.exit("Cannot resolve the GitLab user; run `glab auth status`.")
 
     today = dt.date.today()
-    day = dt.date.fromisoformat(args.day) if args.day else previous_working_day(today)
     res = Resolver()
     print(f"# Stand-up digest for @{username}")
-    section("Previous working day", day, user_id, username, res)
+    if args.day:
+        day = dt.date.fromisoformat(args.day)
+        section("Reported day", day, collect(day, user_id, username, res), res)
+    else:
+        # A weekday without any event or time logged was a day off (a public holiday
+        # the script cannot know): step back to the last weekday with activity.
+        day = previous_working_day(today)
+        facts = collect(day, user_id, username, res)
+        skipped = []
+        while not has_activity(facts) and len(skipped) < MAX_DAYS_OFF:
+            skipped.append(day)
+            day = previous_working_day(day)
+            facts = collect(day, user_id, username, res)
+        label = "Last working day with activity" if skipped else "Previous working day"
+        section(label, day, facts, res, skipped)
     if args.today and today != day:
-        section("Today, before the stand-up", today, user_id, username, res)
+        section("Today, before the stand-up", today, collect(today, user_id, username, res), res)
 
 
 if __name__ == "__main__":
