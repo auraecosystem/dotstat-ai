@@ -92,8 +92,12 @@ class Resolver:
     def ticket(self, path, iid):
         key = (path, iid)
         if key not in self.tickets:
-            enc = urllib.parse.quote(path, safe="")
-            t = glab(f"projects/{enc}/issues/{iid}") or {}
+            if path.startswith("groups/"):  # a group-level work item (epic)
+                enc = urllib.parse.quote(path.removeprefix("groups/"), safe="")
+                t = glab(f"groups/{enc}/epics/{iid}") or {}
+            else:
+                enc = urllib.parse.quote(path, safe="")
+                t = glab(f"projects/{enc}/issues/{iid}") or {}
             self.tickets[key] = {
                 "path": path,
                 "iid": iid,
@@ -203,12 +207,14 @@ def describe(ev, res):
 
 
 def timelogs(username, day):
-    start = f"{day.isoformat()}T00:00:00{dt.datetime.now().astimezone().strftime('%z')}"
-    end_day = day + dt.timedelta(days=1)
-    end = f"{end_day.isoformat()}T00:00:00{dt.datetime.now().astimezone().strftime('%z')}"
+    # The offset of that day, not of today (summer time). GitLab reads an endDate at
+    # midnight as the end of that day, so the window closes at 23:59:59 of the day.
+    offset = dt.datetime(day.year, day.month, day.day, 12).astimezone().strftime("%z")
+    start = f"{day.isoformat()}T00:00:00{offset}"
+    end = f"{day.isoformat()}T23:59:59{offset}"
     query = (
         f'{{ timelogs(username: "{username}", startDate: "{start}", endDate: "{end}", first: 100) '
-        "{ nodes { timeSpent spentAt summary issue { iid } mergeRequest { iid } project { fullPath } } } }"
+        "{ nodes { timeSpent spentAt summary issue { iid webUrl } mergeRequest { iid webUrl } } } }"
     )
     data = glab("graphql", "-f", f"query={query}") or {}
     nodes = ((data.get("data") or {}).get("timelogs") or {}).get("nodes") or []
@@ -217,7 +223,10 @@ def timelogs(username, day):
         target = n.get("issue") or n.get("mergeRequest")
         if not target:
             continue
-        per_ticket[(n["project"]["fullPath"], int(target["iid"]))] += n["timeSpent"]
+        # The path comes from the web URL: `project` is null for a group-level work item
+        # and, being non-nullable, fails the whole query when requested.
+        path = target["webUrl"].removeprefix("https://gitlab.com/").split("/-/", 1)[0]
+        per_ticket[(path, int(target["iid"]))] += n["timeSpent"]
     return per_ticket
 
 
