@@ -6,8 +6,9 @@ state) for the previous working day and, with --today, for the current day
 up to now. The stand-up summary is written from this digest; the script
 itself makes no judgement calls.
 
-Reads GitLab through `glab api` only (REST GETs plus one GraphQL query for the
-time logs). It writes nothing.
+Reads GitLab through `glab api` GETs only (REST, plus one GraphQL query for the
+time logs, also sent as a GET so the draft-first write gate stays silent). It
+writes nothing. Needs Python 3.9 or newer.
 
 Usage:
   standup-digest.py                 # previous working day
@@ -24,9 +25,11 @@ import sys
 import urllib.parse
 from collections import defaultdict
 
-TICKET_URL = re.compile(r"https://gitlab\.com/([\w./-]+?)/-/(?:work_items|issues)/(\d+)")
+# A project ticket or a group-level work item (epic): the path then starts with `groups/`.
+TICKET_URL = re.compile(r"https://gitlab\.com/([\w./-]+?)/-/(?:work_items|issues|epics)/(\d+)")
 BRANCH_IID = re.compile(r"^(\d+)_")
-LOCAL_TZ = dt.datetime.now().astimezone().tzinfo
+# The trailer GitLab writes into a merge commit: `See merge request <path>!<iid>`.
+MERGE_REQUEST_REF = re.compile(r"See merge request [\w./-]+!(\d+)")
 
 
 def glab(path, *args):
@@ -62,12 +65,20 @@ def previous_working_day(today):
     return day
 
 
+# `astimezone()` without an argument converts with the local offset of that instant,
+# so an event from before a summer-time change keeps its own hour and day.
 def local_day(iso):
-    return dt.datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(LOCAL_TZ).date()
+    return dt.datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone().date()
 
 
 def local_time(iso):
-    return dt.datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone(LOCAL_TZ).strftime("%H:%M")
+    return dt.datetime.fromisoformat(iso.replace("Z", "+00:00")).astimezone().strftime("%H:%M")
+
+
+def branch_ticket(path, ref):
+    """The ticket named by the `<iid>_` prefix of a branch, or None."""
+    found = BRANCH_IID.match(ref or "")
+    return (path, int(found.group(1))) if found else None
 
 
 class Resolver:
@@ -87,6 +98,8 @@ class Resolver:
 
     @staticmethod
     def short(path):
+        if path.startswith("groups/"):
+            return "epic"
         return path.rsplit("/", 1)[-1].replace("dotstatsuite-", "").replace("core-", "")
 
     def ticket(self, path, iid):
@@ -148,27 +161,33 @@ class Resolver:
             found = TICKET_URL.search(c.get("message", ""))
             if found:
                 return found.group(1), int(found.group(2))
-        found = BRANCH_IID.match(m["source_branch"])
-        if found:
-            return m["project"], int(found.group(1))
-        return None
+        return branch_ticket(m["project"], m["source_branch"])
 
     def ticket_of_commit(self, pid, sha, ref):
         if (pid, sha) not in self.commit_tickets:
             c = glab(f"projects/{pid}/repository/commits/{sha}") or {}
-            found = TICKET_URL.search(c.get("message", ""))
+            message = c.get("message", "")
+            found = TICKET_URL.search(message)
+            merge = MERGE_REQUEST_REF.search(message)
             if found:
                 self.commit_tickets[(pid, sha)] = (found.group(1), int(found.group(2)))
+            elif merge:  # a merge commit: its merge request names the ticket
+                self.commit_tickets[(pid, sha)] = self.ticket_of_mr(pid, int(merge.group(1)))
             else:
-                found = BRANCH_IID.match(ref or "")
-                self.commit_tickets[(pid, sha)] = (self.project(pid), int(found.group(1))) if found else None
+                self.commit_tickets[(pid, sha)] = branch_ticket(self.project(pid), ref)
         return self.commit_tickets[(pid, sha)]
+
+    def mr_of_branch(self, pid, ref):
+        """The MR key of the newest merge request opened from that branch, or None."""
+        enc = urllib.parse.quote(ref, safe="")
+        found = glab(f"projects/{pid}/merge_requests?source_branch={enc}&order_by=updated_at&per_page=1") or []
+        return (pid, found[0]["iid"]) if found else None
 
 
 def describe(ev, res):
     """Return (ticket key or None, one-line description, MR key or None)."""
     pid = ev["project_id"]
-    path = res.project(pid)
+    path = res.project(pid) if pid else "group"  # a group-level event (epic) names no project
     action = ev.get("action_name", "")
     tt = ev.get("target_type") or ""
     note = ev.get("note") or {}
@@ -178,9 +197,18 @@ def describe(ev, res):
     if push:
         sha = push.get("commit_to")
         ref = push.get("ref", "")
-        ticket = res.ticket_of_commit(pid, sha, ref) if sha else None
+        mr = None
+        if sha:
+            ticket = res.ticket_of_commit(pid, sha, ref)
+        else:
+            # A deleted branch has no commit left to read; its merge request names the
+            # ticket (the `<iid>_` prefix alone would point into the wrong project for
+            # a branch opened in another repository, such as a QA coverage branch).
+            mr = res.mr_of_branch(pid, ref)
+            ticket = res.ticket_of_mr(*mr) if mr else None
         verb = {"created": "pushed new branch", "pushed": "pushed to", "removed": "deleted branch"}.get(push.get("action"), push.get("action"))
-        return ticket, f"{t} {verb} `{ref}` in {res.short(path)}: {push.get('commit_title', '')}", None
+        title = push.get("commit_title")
+        return ticket, f"{t} {verb} `{ref}` in {res.short(path)}" + (f": {title}" if title else ""), mr
 
     if note:
         kind = note.get("noteable_type")
@@ -206,7 +234,8 @@ def describe(ev, res):
     return None, f"{t} {action} {tt} #{iid} ({res.short(path)}) {title}".strip(), None
 
 
-def timelogs(username, day):
+def timelogs(username, day, res):
+    """Seconds logged per ticket that day, plus the lines for time not tied to a ticket."""
     # The offset of that day, not of today (summer time). GitLab reads an endDate at
     # midnight as the end of that day, so the window closes at 23:59:59 of the day.
     offset = dt.datetime(day.year, day.month, day.day, 12).astimezone().strftime("%z")
@@ -214,20 +243,30 @@ def timelogs(username, day):
     end = f"{day.isoformat()}T23:59:59{offset}"
     query = (
         f'{{ timelogs(username: "{username}", startDate: "{start}", endDate: "{end}", first: 100) '
-        "{ nodes { timeSpent spentAt summary issue { iid webUrl } mergeRequest { iid webUrl } } } }"
+        "{ nodes { timeSpent issue { iid webUrl } mergeRequest { iid webUrl project { id } } } } }"
     )
-    data = glab("graphql", "-f", f"query={query}") or {}
+    # GitLab answers GraphQL queries on a GET too; with `-f` alone glab would POST and
+    # the draft-first write gate would ask to confirm a read.
+    data = glab("graphql", "-X", "GET", "-f", f"query={query}") or {}
     nodes = ((data.get("data") or {}).get("timelogs") or {}).get("nodes") or []
     per_ticket = defaultdict(int)
+    loose = []
     for n in nodes:
-        target = n.get("issue") or n.get("mergeRequest")
-        if not target:
-            continue
-        # The path comes from the web URL: `project` is null for a group-level work item
-        # and, being non-nullable, fails the whole query when requested.
-        path = target["webUrl"].removeprefix("https://gitlab.com/").split("/-/", 1)[0]
-        per_ticket[(path, int(target["iid"]))] += n["timeSpent"]
-    return per_ticket
+        issue, mr = n.get("issue"), n.get("mergeRequest")
+        if issue:
+            # The path comes from the web URL: a time log's `project` is null for a
+            # group-level work item and, being non-nullable, fails the whole query.
+            path = issue["webUrl"].removeprefix("https://gitlab.com/").split("/-/", 1)[0]
+            per_ticket[(path, int(issue["iid"]))] += n["timeSpent"]
+        elif mr:
+            pid = int(mr["project"]["id"].rsplit("/", 1)[-1])  # gid://gitlab/Project/<id>
+            ticket = res.ticket_of_mr(pid, int(mr["iid"]))
+            if ticket:
+                per_ticket[ticket] += n["timeSpent"]
+            else:
+                m = res.mr(pid, int(mr["iid"]))
+                loose.append(f"{hours(n['timeSpent'])} logged on MR [{res.short(m['project'])} !{m['iid']}]({m['url']})")
+    return per_ticket, loose
 
 
 def hours(seconds):
@@ -237,15 +276,16 @@ def hours(seconds):
 
 def section(label, day, user_id, username, res):
     print(f"\n## {label} ({day.isoformat()}, {day.strftime('%A')})\n")
-    after = (day - dt.timedelta(days=1)).isoformat()
-    before = (day + dt.timedelta(days=1)).isoformat()
+    # `after` and `before` are exclusive UTC dates: ask for the UTC days around the
+    # local day as well, then keep the events of the local day only.
+    after = (day - dt.timedelta(days=2)).isoformat()
+    before = (day + dt.timedelta(days=2)).isoformat()
     events = [e for e in paged(f"users/{user_id}/events?after={after}&before={before}&sort=asc")
               if local_day(e["created_at"]) == day]
-    logged = timelogs(username, day)
+    logged, loose = timelogs(username, day, res)
 
     groups = defaultdict(list)
     mrs_by_ticket = defaultdict(set)
-    loose = []
     for ev in events:
         ticket, line, mr = describe(ev, res)
         if ticket:

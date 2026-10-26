@@ -18,6 +18,7 @@ Nothing is posted, labelled or edited.
 - Nothing is required. The user is the `glab`-authenticated account; the day is the
   previous working day (the last weekday before today — public holidays are not
   known to the script, so pass `--day` when the last working day was earlier).
+- Needs `glab` authenticated (`glab auth status`) and Python 3.9 or newer.
 - Optional: a specific day (`--day YYYY-MM-DD`), another user (`--user <username>`).
 - Always include the current day as well (`--today`): anything done in the morning
   before the stand-up belongs in the report as a final, separate group.
@@ -36,13 +37,15 @@ is the only data source of the report:
   MRs opened, comments on tickets and MRs, tickets opened/closed. Each event is tied
   to its ticket by the ticket URL in the commit message or MR description (the team
   convention: every commit ends with the ticket URL), falling back to the MR's
-  commits and finally to the `<iid>_` branch-name prefix. A QA-repo MR for a getdata
+  commits and finally to the `<iid>_` branch-name prefix; a merge commit and a
+  deleted branch are tied through their merge request. A QA-repo MR for a getdata
   ticket therefore lands under the getdata ticket.
 - **Time logged** per ticket on that day, from the GraphQL `timelogs(username:,
   startDate:, endDate:)` query — the REST events carry no time logs, and time may
-  be logged on a ticket with no visible activity, so such tickets appear too. This
-  is the one call with a `-f` body flag: the draft-first GitLab write gate may ask
-  for confirmation; it is a read-only query, safe to approve.
+  be logged on a ticket with no visible activity, so such tickets appear too. Time
+  on a group-level work item (an epic) counts, and time on a merge request counts
+  under the merge request's ticket. The query is sent as a GET, so the draft-first
+  GitLab write gate stays silent.
 - **Ticket state** now: open/closed, `s::` and `t::` labels, assignees, milestone.
 - **MR state** now, for every MR touched: open/merged, draft or ready, reviewers,
   who approved, who merged and when, head-pipeline status with the failed job names.
@@ -69,7 +72,8 @@ Rules:
 
 - **The heading is the exact ticket title** from GitLab, never paraphrased, as a
   link; the repo alias is the short form the team uses (`getdata`, `transfer`,
-  `QA`, `ai-toolkit`, `oecd-deployment`).
+  `QA`, `ai-toolkit`, `oecd-deployment`); a group-level work item is headed
+  `epic #<iid>`.
 - **Every MR, ticket or pipeline mentioned is a full-URL link** — short `#N` / `!N`
   forms are not clickable outside their project.
 - **Status says explicitly whether the work was already peer-reviewed or merged**,
