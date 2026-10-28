@@ -72,10 +72,21 @@ this rule prevents. Real example (`dotstatsuite-core-data-access` work item 173)
 From the first title (and its code-level body) the PM team could not tell which uploads fail or
 what a user sees. The second says what the user does, what they get, and quotes the message.
 
-## 2. Title = symptom, not cause
+## 2. Title = symptom, not cause — and short
 
 - **What the user does + what they get**, in one sentence, ideally with the expected outcome:
   "<action> ends in / returns / shows <result> instead of <expected>".
+- **As short as it can be while still to the point.** Aim for about 120 characters; GitLab
+  rejects titles over 255 and the changelog and release notes reuse the sentence as is. One
+  action, one result, one quoted message or one example — the other symptoms, the second
+  example and the comparison with another service belong in the Summary. Drop the expected
+  outcome when the result already implies it ("… answers 400" needs no "instead of 200").
+  Long real title, as filed: "Data requests that name the dataflow without its agency fail:
+  `/rest/data/DSD_NAAG@DF_NAAG_III/all` answers 400 "Invalid value provided for flowRef.",
+  `all,DSD_NAAG@DF_NAAG_III` answers 404, and the v2 route answers 204 No Content for the `*`
+  agency, although both versions of the SDMX REST specification allow them" (over the limit);
+  short: "Dataflow named without its agency (id-only, all, or * on v2) answers 400
+  "Invalid value provided for flowRef.", 404 or 204 instead of resolving".
 - **Quote the exact message** when there is one, as the user sees it (the UI or API text) —
   not the exception type, not the log line. Shorten a long message with "…" but keep its
   recognisable start.
@@ -171,7 +182,8 @@ shown to the developer states the outcome.
   (.Stat Suite, Data Explorer, DLM) need no expansion.
 - [ ] **Team vocabulary** per the glossary — "Transfer service", "SDMX (NSI) web service",
   "data space" (never "data source" for a backend database).
-- [ ] **Title = symptom** (§2) — action + result (+ quoted message), no cause.
+- [ ] **Title = symptom, and short** (§2) — action + result (+ quoted message), no cause, about
+  120 characters; extra symptoms and examples moved to the Summary.
 - [ ] **The first section answers the PM questions** — what is broken or wanted, for whom, how
   bad, how to tell it is fixed.
 - [ ] **Short sentences, one idea each** — the team works in English as a second language.
