@@ -36,8 +36,39 @@ Gather (ask only what you cannot infer from the request):
    noticed). If unclear, the *Report an issue* guidance says pick the simplest relevant one
    (e.g. `dotstatsuite-core-common`, `dotstatsuite-data-explorer`,
    `dotstatsuite-data-lifecycle-manager`). Confirm with the user when ambiguous.
-3. **Type** — bug / enhancement / feature / documentation / refactoring / techn. design /
-   DevSecOps / support (drives the `t::` label and the template).
+3. **Type** — bug / QA bug / enhancement / feature / documentation / refactoring /
+   techn. design / DevSecOps / support (drives the `t::` label and the template). Two of
+   these choices follow a written rule, not a feeling:
+
+   - **Bug or QA bug — by where it reproduces, not by who found it.** The group's label
+     descriptions define `t::QA bug` as "a bug found during the test phase and BEFORE the
+     code release" and `t::bug` as "a bug in the source code or a maintained application or
+     deployed environment". So: the defect reproduces in a **released** version of the
+     service (its latest release tag, or an older release still maintained) → `t::bug`,
+     also when the development team found it on `develop`. It exists only on `develop`,
+     introduced by work not yet released → `t::QA bug`. Check before labelling; it is
+     usually cheap: does the code path exist on the release tag
+     (`git show <tag>:<file>`), or does the demo stack on release images show it. If it
+     truly cannot be determined, use `t::bug` and say so in the ticket — hiding a released
+     defect is worse than one entry too many in the defect record. The choice matters:
+     a `t::bug` enters the defect record, the release notes and the maintenance / hotfix
+     policy; a `t::QA bug` was never shipped and needs none of that.
+   - **Bug or enhancement — by what was promised, tested in this order:**
+     1. Wrong or lost data, an error where a documented request should succeed, or a
+        regression of something a released version did correctly → `t::bug`, always.
+     2. The expected behaviour is written in .Stat's own contract — the service README
+        (including a standard it claims compliance with), the documentation site, or the
+        acceptance criteria of a closed ticket → `t::bug`.
+     3. Everything else is a request: `t::enhancement` when it extends an operation that
+        exists (a new case, a parameter, a format detail), `t::feature` for a new capability
+        (a feature needs written functional specifications before implementation — the PO
+        Definition of Done). This covers gaps against the SDMX standard the service never
+        claimed to cover, behaviour the README documents as a limitation, and
+        correct-but-slow behaviour.
+
+     When it is not clear-cut after 1 and 2, **prefer the enhancement side**: a bug label
+     asserts a promise the team never made and can trigger the hotfix path. Never use the
+     tie-break to downgrade a defect that meets rule 1.
 4. **Duplicate check** — the templates ask the reporter to search the backlog first; do it
    for them, with a few words from the symptom (not the cause):
 
@@ -143,9 +174,12 @@ follows the plain-language rules of §5.
    check, and how to do it.
 
 With the `support and bug` template: "Summary of the issue" is 1; "Steps to reproduce and live
-example" and "Expected behaviour" are 2; keep ".Stat Suite version" and "Organisation using the
-.Stat Suite" (for an internal finding: the `develop` versions from the repos' `version.json`,
-and "found by the development team" plus what triggered it); then append 3–5. A ticket filed
+example" and "Expected behaviour" are 2; keep ".Stat Suite version" — for a `t::bug` the
+**released** version it reproduces on (the release tag, e.g. `get-data 3.1.0`), plus the
+`develop` version from the repo's `version.json` when that is where it was found; for a
+`t::QA bug` the `develop` version and the ticket or MR that introduced it, so the PM team sees
+it was never released — and "Organisation using the .Stat Suite" (for an internal finding:
+"found by the development team" plus what triggered it); then append 3–5. A ticket filed
 before any analysis stops after 2. A ticket filed from an analysis but without a fix has 3 and
 5, and 4 holds the intended approach. The rest is filled in when the ticket is updated after
 implementation (§8).
@@ -186,6 +220,12 @@ shown to the developer states the outcome.
   120 characters; extra symptoms and examples moved to the Summary.
 - [ ] **The first section answers the PM questions** — what is broken or wanted, for whom, how
   bad, how to tell it is fixed.
+- [ ] **The type follows the rule** (§0, item 3) — `t::bug` only when it reproduces in a
+  released version *and* a promise is broken (wrong or lost data, an error on a documented
+  request, a regression, or behaviour the README, the docs or a closed ticket committed to);
+  `t::QA bug` when the defect exists only on `develop`; otherwise `t::enhancement` /
+  `t::feature`. The version field matches: the release tag for a bug, the introducing ticket
+  for a QA bug.
 - [ ] **Short sentences, one idea each** — the team works in English as a second language.
 
 Report the outcome as one line in the draft, naming what was changed, e.g.
@@ -204,7 +244,8 @@ Apply, at minimum, a **type**, a **status**, and a **team-board** label:
   `Kubernetes/Config` are additive — they never replace the board label.
 - **`t::` (type):** `t::bug`, `t::QA bug`, `t::enhancement`, `t::feature`,
   `t::documentation`, `t::refactoring`, `t::techn. design`, `t::DevSecOps`, `t::support`,
-  `t::Innovation Lab`. Scoped: one per `::` family.
+  `t::Innovation Lab`. Scoped: one per `::` family. `t::bug` / `t::QA bug` /
+  `t::enhancement` / `t::feature` are chosen by the rule in §0, item 3.
 - **`s::` (workflow status):** `s::scheduled backlog`, `s::implement`, `s::peer-review`,
   `s::qa`, `s::review`, `s::release`. New tickets usually start at the PM-review end
   (`s::review`) or, when the work is already scoped and ready to code, `s::implement` — pick

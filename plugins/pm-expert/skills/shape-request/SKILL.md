@@ -71,7 +71,7 @@ context. Say so explicitly; a strengthened existing ticket is a better result th
 
 | Decision | How to make it |
 |---|---|
-| **Type (`t::`)** | New capability → `t::feature`. Improving something that exists → `t::enhancement`. Broken → `t::bug` (or `t::QA bug` if found pre-release, in the test phase). Not broken but confusing/slow/misused → `t::support`. Docs → `t::documentation`. Unproven idea worth a prototype → `t::Innovation Lab`. |
+| **Type (`t::`)** | New capability → `t::feature`. Improving something that exists → `t::enhancement`. Broken → `t::bug` when it reproduces in a **released** version (whoever found it), `t::QA bug` when it exists only on `develop`, in the test phase. Broken *or* missing? It is a bug when data is wrong or lost, a documented request errors, a released behaviour regressed, or the README / documentation / a closed ticket's acceptance criteria promised the behaviour; otherwise prefer `t::enhancement` (`t::feature` for a new capability) — a gap against the SDMX standard the service never claimed to cover is a request, not a defect. Not broken but confusing/slow/misused → `t::support`. Docs → `t::documentation`. Unproven idea worth a prototype → `t::Innovation Lab`. |
 | **Product & repo** | Per `dotstat-product-landscape.md` §5. If genuinely unclear, the Report-an-issue guidance says take the simplest relevant one (`dotstatsuite-data-explorer`, `dotstatsuite-data-lifecycle-manager`, `dotstatsuite-core-common`). Confirm with the user when ambiguous. |
 | **Board label** | `.NET/SQL` or `JavaScript` (or both) — by the code that must change. **Never omit.** |
 | **Cross-repo?** | One ticket per repo, all cross-referenced. |

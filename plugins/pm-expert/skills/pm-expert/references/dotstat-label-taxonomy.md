@@ -64,7 +64,13 @@ Cross-stack work carries **both**, and per the Issue process runs the Dev workfl
 **PM-relevant distinctions:**
 
 - `t::bug` vs `t::QA bug` — the second is found *before* release, in the test phase. It does not
-  count as a production defect and should not be reported as one.
+  count as a production defect and should not be reported as one. The test is **where the
+  defect reproduces, not who found it**: one that also shows in a released version is a
+  `t::bug` even when the development team finds it on `develop`; one introduced on `develop`
+  and not yet released is a `t::QA bug`. When it is unclear whether something is broken or
+  merely missing, the enhancement side is preferred unless data is wrong or lost, a documented
+  request errors, a released behaviour regressed, or the README / docs / a closed ticket's
+  acceptance criteria promised it.
 - `t::support` vs `t::bug` — support is explicitly *not* a bug: a question, perceived slowness,
   or a misused feature. Re-typing a support ticket to `t::bug` is a real decision (it enters the
   defect record and the maintenance policy); make it deliberately.
