@@ -160,8 +160,11 @@ git remote remove fork      # the fork remote is not needed for the origin workf
 
 ## Cross-repo changes (in-house NuGet dependencies)
 
-Dependency order: `common`/`config`/`getdata` → `data-access` → `transfer`
-(`auth` consumes only `DotStat.Common`, so it sits directly under `common`).
+Dependency order: `common`/`config` → `data-access` → `transfer`. `auth` and
+`getdata` consume only packages of `common` (`auth`: `DotStat.Common`;
+`getdata`: `DotStat.SdmxModels` and `DotStat.SdmxStructureRegistry`), so they
+sit directly under `common`. `common` publishes its three packages with one
+version: pin the same version for each of them a consumer references.
 Package versions are git-derived, so a consumer can only pin a version on the feed.
 
 1. Verify the whole change locally with `local.props` first (see CONTRIBUTING §5).
