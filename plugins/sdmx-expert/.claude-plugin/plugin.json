@@ -1,6 +1,6 @@
 {
   "name": "sdmx-expert",
-  "version": "0.1.4",
+  "version": "0.1.5",
   "description": "SDMX domain expert for the .Stat Suite: an agent, skill, and /sdmx-expert:ask-sdmx command grounded in the SDMX standard (github.com/sdmx-twg, sdmx.org) and the .Stat (DotStat) implementation and extensions.",
   "author": {
     "name": "Balazs Szilagyi",

@@ -28,7 +28,8 @@ Where to read authoritative .Stat detail in this multi-root workspace. Paths are
 | Topic | Where |
 |---|---|
 | GetData endpoints, headers, caching, config schema (`BaseConfiguration`, `DataSpace`, `AuthConfiguration`, `CacheControl`, `MemoryCacheSettings`) | `dotstatsuite-core-getdata/README.md` |
-| SDMX model types used by the services | `dotstatsuite-core-getdata/DotStat.SdmxModels/` |
+| SDMX model types used by the services (SDMX-JSON 1.0 and 2.0 structure messages) | `dotstatsuite-core-common/DotStat.SdmxModels/` |
+| How GetData and Transfer query the SDMX structure registry (NSI web service, FMR): request rules, `Accept-Language` setting, timeout and retry, MSD and `HIER_CONTEXT` references | `dotstatsuite-core-common/README.md`, `dotstatsuite-core-common/DotStat.SdmxStructureRegistry/` |
 | GetData internals (controllers, handlers, repositories, query builders, writers) | `dotstatsuite-core-getdata/DotStatServices.GetData/`, `DotStat.DataAccess/`, `DotStat.GetData/` |
 | Transfer import/transfer/PIT/HPR/constraint logic | `dotstatsuite-core-transfer/` |
 | NSI-WS + MAAPI **deployment and configuration** (`nsi-Dockerfile` / `maapi-Dockerfile`, `config-templates/`, `scripts/`, CHANGELOG, the CI that builds the `siscc/sdmxri-nsi*` images, the `estat-repository-sync/` mirror scripts) — **contains no C# source** | `dotstatsuite-core-sdmxri-nsi-ws/`; for how the NSI *implements* a behaviour see the **NSI web service source** section below |

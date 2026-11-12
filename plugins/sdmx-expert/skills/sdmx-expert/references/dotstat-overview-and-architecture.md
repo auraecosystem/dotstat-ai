@@ -72,7 +72,8 @@ Request → extract JWT → auth-management /1.1/AuthorizationRules/me
 |---|---|
 | GetData endpoints/headers/caching/config | `dotstatsuite-core-getdata/README.md` |
 | .Stat data model & API narrative | `dotstatsuite-documentation/content/using-api/` |
-| SDMX model surface | `dotstatsuite-core-getdata/DotStat.SdmxModels/` |
+| SDMX model surface | `dotstatsuite-core-common/DotStat.SdmxModels/` |
+| Structure registry client (GetData and Transfer) | `dotstatsuite-core-common/DotStat.SdmxStructureRegistry/` |
 | Deployment topology / ports | `dotstatsuite-docker-compose/` |
 
 See [`dotstat-doc-source-map.md`](dotstat-doc-source-map.md) for exact file paths per topic.

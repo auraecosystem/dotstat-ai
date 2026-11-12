@@ -122,11 +122,17 @@ Front-end and Excel add-in have their own release cycles — out of scope here.
 NuGet dependency chain (producers before consumers):
 
 ```
-core-common, core-config, core-getdata (SdmxModels)   [independent]
-        → core-data-access (Common, Config, SdmxModels)
-                → core-transfer (DataAccess.NuGet, Test.Shared)
+core-common (Common, SdmxModels, SdmxStructureRegistry), core-config   [independent]
+        → core-data-access (Common, Config, SdmxModels, SdmxStructureRegistry)
+                → core-transfer (DataAccess.NuGet, Test.Shared, SdmxModels)
         → core-auth-management (Common only)
+        → core-getdata (SdmxModels, SdmxStructureRegistry)
 ```
+
+core-common publishes its three packages with **one version**: a consumer pins
+every one of them it references (`DotStat.Common`, `DotStat.SdmxModels`,
+`DotStat.SdmxStructureRegistry`) to the same release version. get-data
+publishes no package: it is a consumer of core-common and is released after it.
 
 `sdmxri-nsi-ws` and `dotstatsuite-docker-compose` are independent of the NuGet
 chain; compose comes last (it pins everyone's released image tags).
@@ -187,8 +193,9 @@ branch with tracked modifications.
    the docker-compose **master** demo (`DOCKER_COMPOSE_BRANCH=master`), which is
    only updated at the end of the release, so that job fails on the first run
    *by design* and `deploy-staging` + `container_scanning` are skipped with it.
-   Proceed once `unit test`, `publish public feed` and `release-refs` are green,
-   and **retry the job after the compose release commit is pushed** — the retry
+   Proceed once `unit test` and `release-refs` are green (neither service
+   publishes a NuGet package, so there is no `publish public feed` job to wait
+   for), and **retry the job after the compose release commit is pushed** — the retry
    also runs the skipped jobs. Before proceeding, confirm the failure is the
    pairing and not the code: the identical develop content's pipeline is green
    (its postman job pairs with compose develop), or a local `docker run` of the
@@ -303,6 +310,16 @@ branch with tracked modifications.
 
 - CI publishes to the public feed from the **master branch pipeline only**
   (`only: master`); tags trigger nothing. Often skippable entirely (see §2).
+- core-common publishes three packages with one version: `DotStat.Common`,
+  `DotStat.SdmxModels` (the SDMX-JSON structure models, published by get-data
+  up to 3.1.x) and `DotStat.SdmxStructureRegistry` (the structure registry
+  client that get-data and transfer share). A change to the models or to the
+  client is therefore a core-common release, followed by its consumers.
+- The first release that carries `DotStat.SdmxStructureRegistry` is the
+  first-ever publish of that package id on nuget.org: expect the 403 of the
+  nuget.org pitfall in §8 until the key may push it. `DotStat.SdmxModels`
+  exists there already; its versions continue at the core-common version (31.x
+  after 3.1.x).
 
 ### core-data-access
 
